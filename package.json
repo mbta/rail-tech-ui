@@ -28,7 +28,7 @@
     "luxon": "3.7.2",
     "style-dictionary": "5.8.0",
     "style-dictionary-utils": "4.1.1",
-    "tailwindcss": "3.4.19",
+    "tailwindcss": "4.3.5",
     "typescript": "5.7.3",
     "zod": "4.6.7"
   },
