@@ -582,7 +582,7 @@ const LabelButton = ({
       disabled={!clickable}
       ref={buttonRef}
       className={className([
-        "absolute mx-[-21px] -translate-y-1/2",
+        "absolute mx-[-21px] -translate-y-1/2 enabled:cursor-pointer",
         highlight ? "z-object" : null,
       ])}
       onClick={(e) => {
