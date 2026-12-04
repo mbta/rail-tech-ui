@@ -1,5 +1,7 @@
 import { StyleDictionary } from "style-dictionary-utils";
 import { isSource } from "style-dictionary-utils/filter/isSource.js";
+import { format } from "prettier";
+
 import type {
   ParserOptions,
   DesignTokens,
@@ -335,6 +337,11 @@ const tailwindConfig = {
           },
           filter: isNotHoverColor,
         },
+        {
+          destination: "css/theme.colors.css",
+          format: "css/tailwind-colors",
+          filter: isNotHoverColor,
+        },
       ],
     },
   },
@@ -353,6 +360,63 @@ const camelCase = (str: string): string => {
     .map((part, index) => (index === 0 ? part : capitalize(part)))
     .join("");
 };
+
+function themeColorName(path: string[]): string {
+  const [root, ...rest] = path.map((part) => part.toLowerCase());
+  if (root === "custom-colors") return rest.join("-");
+  if (root === "light-rail" && rest.length >= 2) {
+    const [branch, ...name] = rest;
+    if (name[0].startsWith(`${branch}-`)) {
+      name[0] = name[0].slice(branch.length + 1);
+    }
+    return [root, branch, ...name].join("-");
+  }
+  if (root === "orbit") {
+    if (rest[0] === "orangeline") rest[0] = "orange-line";
+    if (rest[0] === "blueline") rest[0] = "blue-line";
+    return ["heavy-rail", ...rest].join("-");
+  }
+  if (root === "environment" && rest[0]?.startsWith("env-")) {
+    rest[0] = rest[0].slice(4);
+  }
+  if (root === "input-field") return ["inputField", ...rest].join("-");
+  if (root.startsWith("tps-bg-")) {
+    return [root.replace("tps-bg-", "tps-background-"), ...rest].join("-");
+  }
+  return [root, ...rest].join("-");
+}
+
+function generateThemeColors(tokens: Token[]): string[] {
+  const colors = new Map<string, string>();
+  for (const token of tokens) {
+    const path = token.path;
+    if (token.$type !== "color" || !path || path[0] === "tailwind-colors") {
+      continue;
+    }
+    const name = themeColorName(path);
+    const variable = `--${path.map((part) => part.toLowerCase()).join("-")}`;
+    const reference = `var(${variable})`;
+    const value =
+      typeof token.$value === "string" &&
+      /^\d{1,3}\s\d{1,3}\s\d{1,3}$/.test(token.$value)
+        ? `rgb(${reference})`
+        : reference;
+    if (colors.has(name)) {
+      throw new Error(`Duplicate Tailwind color name: ${name}`);
+    }
+    colors.set(name, value);
+  }
+  return Array.from(colors, ([name, value]) => `  --color-${name}: ${value};`);
+}
+
+StyleDictionary.registerFormat({
+  name: "css/tailwind-colors",
+  format: ({ dictionary }: FormatArgs) =>
+    format(
+      `/**\n * Do not edit directly, this file was auto-generated.\n */\n\n@theme inline {\n${generateThemeColors(dictionary.allTokens).join("\n")}\n}\n`,
+      { parser: "css" },
+    ),
+});
 
 // Register a custom format to output tokens as a TypeScript module
 StyleDictionary.registerFormat({

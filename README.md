@@ -55,8 +55,8 @@ should use the CSS import instead of loading that preset.
 
 1. Unzip the `design-tokens.zip` file previously downloaded
 1. Copy the contents above to `assets/figma-tokens/` (overwriting existing files)
-1. Run `npm run process-tokens` to invoke `process-figma-tokens.ts`, which generates `variables.*.css` stylesheets in `assets/css/` and `assets/js/tokens.ts` (legacy)
-1. Update `assets/css/theme.css` when theme mappings change. (If legacy consumers, i.e using Tailwind 3.4, must be supported then also update `src/tailwind.config.ts`). Preserve utility names and use the variables generated in `variables.*.css`.
+1. Run `npm run process-tokens` to generate the `variables.*.css` stylesheets, `assets/css/theme.colors.css` (imported by `theme.css`), and `assets/js/tokens.ts` (legacy). Do not edit generated files directly.
+1. If legacy consumers must be supported, also update `src/tailwind.config.ts` for new tokens.
 
 When rail-tech-ui builds (`build.ts`) it copies CSS files to `dist/css` which makes styling available for consumer applications to use.
 
