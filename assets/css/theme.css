@@ -1,0 +1,392 @@
+@import "./variables.base.css";
+@import "./variables.ops.css";
+@import "./variables.light.css";
+@import "./variables.dark.css";
+
+@theme inline {
+  --font-sans:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --text-xs: var(--xs-regular);
+  --text-sm: var(--sm-regular);
+  --text-base: var(--base-regular);
+  --text-md: var(--md-regular);
+  --text-lg: var(--lg-regular);
+
+  --color-glides-gray-blue-50: rgb(var(--custom-colors-glides-gray-blue-50));
+  --color-glides-gray-blue-100: rgb(var(--custom-colors-glides-gray-blue-100));
+  --color-glides-gray-blue-200: rgb(var(--custom-colors-glides-gray-blue-200));
+  --color-glides-gray-blue-300: rgb(var(--custom-colors-glides-gray-blue-300));
+  --color-glides-gray-blue-400: rgb(var(--custom-colors-glides-gray-blue-400));
+  --color-glides-gray-blue-600: rgb(var(--custom-colors-glides-gray-blue-600));
+  --color-glides-gray-blue-700: rgb(var(--custom-colors-glides-gray-blue-700));
+  --color-glides-gray-blue-800: rgb(var(--custom-colors-glides-gray-blue-800));
+  --color-glides-gray-blue-900: rgb(var(--custom-colors-glides-gray-blue-900));
+  --color-glides-gray-blue-950: rgb(var(--custom-colors-glides-gray-blue-950));
+  --color-glides-graygrayblue-900: rgb(
+    var(--custom-colors-glides-graygrayblue-900)
+  );
+  --color-glides-gray-200: rgb(var(--custom-colors-glides-gray-200));
+  --color-glides-gray-250: rgb(var(--custom-colors-glides-gray-250));
+  --color-glides-gray-300: rgb(var(--custom-colors-glides-gray-300));
+  --color-glides-gray-400: rgb(var(--custom-colors-glides-gray-400));
+  --color-glides-gray-500: rgb(var(--custom-colors-glides-gray-500));
+  --color-glides-gray-600: rgb(var(--custom-colors-glides-gray-600));
+  --color-glides-teal-50: rgb(var(--custom-colors-glides-teal-50));
+  --color-glides-teal-100: rgb(var(--custom-colors-glides-teal-100));
+  --color-glides-teal-200: rgb(var(--custom-colors-glides-teal-200));
+  --color-glides-teal-300: rgb(var(--custom-colors-glides-teal-300));
+  --color-glides-teal-400: rgb(var(--custom-colors-glides-teal-400));
+  --color-glides-teal-500: rgb(var(--custom-colors-glides-teal-500));
+  --color-glides-teal-600: rgb(var(--custom-colors-glides-teal-600));
+  --color-glides-teal-700: rgb(var(--custom-colors-glides-teal-700));
+  --color-glides-teal-800: rgb(var(--custom-colors-glides-teal-800));
+  --color-glides-teal-900: rgb(var(--custom-colors-glides-teal-900));
+  --color-glides-teal-950: rgb(var(--custom-colors-glides-teal-950));
+  --color-glides-blue-200: rgb(var(--custom-colors-glides-blue-200));
+  --color-glides-blue-400: rgb(var(--custom-colors-glides-blue-400));
+  --color-glides-blue-600: rgb(var(--custom-colors-glides-blue-600));
+  --color-glides-blue-700: rgb(var(--custom-colors-glides-blue-700));
+  --color-glides-blue-800: rgb(var(--custom-colors-glides-blue-800));
+  --color-glides-blue-900: rgb(var(--custom-colors-glides-blue-900));
+  --color-alt-blue-700: rgb(var(--custom-colors-alt-blue-700));
+  --color-alt-blue-900: rgb(var(--custom-colors-alt-blue-900));
+  --color-glides-wintergreen: rgb(var(--custom-colors-glides-wintergreen));
+  --color-glides-purple: rgb(var(--custom-colors-glides-purple));
+  --color-glides-red: rgb(var(--custom-colors-glides-red));
+  --color-glides-green-two: rgb(var(--custom-colors-glides-green-two));
+  --color-glides-mustard: rgb(var(--custom-colors-glides-mustard));
+  --color-glides-mustard-sheer: var(--custom-colors-glides-mustard-sheer);
+  --color-color-mode-picker-background-light: rgb(
+    var(--color-mode-picker-background-light)
+  );
+  --color-color-mode-picker-border-light: var(--color-mode-picker-border-light);
+  --color-color-mode-picker-dropdown-arrow-light: var(
+    --color-mode-picker-dropdown-arrow-light
+  );
+  --color-color-mode-picker-background-dark: var(
+    --color-mode-picker-background-dark
+  );
+  --color-color-mode-picker-border-dark: var(--color-mode-picker-border-dark);
+  --color-color-mode-picker-dropdown-arrow-dark: rgb(
+    var(--color-mode-picker-dropdown-arrow-dark)
+  );
+  --color-light-rail-b-branch: rgb(var(--light-rail-b-b-branch));
+  --color-light-rail-c-branch: rgb(var(--light-rail-c-c-branch));
+  --color-light-rail-d-branch: rgb(var(--light-rail-d-d-branch));
+  --color-light-rail-e-branch: rgb(var(--light-rail-e-e-branch));
+  --color-light-rail-mattapan-branch: rgb(
+    var(--light-rail-mattapan-mattapan-branch)
+  );
+  --color-heavy-rail-braintree: rgb(var(--orbit-braintree));
+  --color-heavy-rail-ashmont: rgb(var(--orbit-ashmont));
+  --color-heavy-rail-orange-line: rgb(var(--orbit-orangeline));
+  --color-heavy-rail-blue-line: rgb(var(--orbit-blueline));
+  --color-text-primary-light: var(--text-primary-light);
+  --color-text-primary-dark: rgb(var(--text-primary-dark));
+  --color-text-secondary-light: var(--text-secondary-light);
+  --color-text-secondary-dark: var(--text-secondary-dark);
+  --color-text-tertiary-light: rgb(var(--text-tertiary-light));
+  --color-text-tertiary-dark: rgb(var(--text-tertiary-dark));
+  --color-text-accent-light: var(--text-accent-light);
+  --color-text-accent-dark: rgb(var(--text-accent-dark));
+  --color-error-state-warning-dark: rgb(var(--error-state-warning-dark));
+  --color-error-state-error-dark: rgb(var(--error-state-error-dark));
+  --color-error-state-warning-bg-dark: var(--error-state-warning-bg-dark);
+  --color-error-state-warning-light: rgb(var(--error-state-warning-light));
+  --color-error-state-error-light: rgb(var(--error-state-error-light));
+  --color-error-state-warning-bg-light: var(--error-state-warning-bg-light);
+  --color-non-rev-light: rgb(var(--non-rev-light));
+  --color-non-rev-dark: rgb(var(--non-rev-dark));
+  --color-environment-dev-dark: rgb(var(--environment-env-dev-dark));
+  --color-environment-dev-green-dark: rgb(
+    var(--environment-env-dev-green-dark)
+  );
+  --color-environment-dev-blue-dark: rgb(var(--environment-env-dev-blue-dark));
+  --color-environment-dev-light: rgb(var(--environment-env-dev-light));
+  --color-environment-dev-green-light: rgb(
+    var(--environment-env-dev-green-light)
+  );
+  --color-environment-dev-blue-light: rgb(
+    var(--environment-env-dev-blue-light)
+  );
+  --color-success-light: rgb(var(--success-light));
+  --color-success-dark: rgb(var(--success-dark));
+  --color-arrivals-light: rgb(var(--arrivals-light));
+  --color-arrivals-dark: rgb(var(--arrivals-dark));
+  --color-departures-light: rgb(var(--departures-light));
+  --color-departures-dark: rgb(var(--departures-dark));
+  --color-icon-light: rgb(var(--icon-light));
+  --color-icon-dark: rgb(var(--icon-dark));
+  --color-menu-background-light: rgb(var(--menu-background-light));
+  --color-menu-button-default-light: rgb(var(--menu-button-default-light));
+  --color-menu-button-active-light: rgb(var(--menu-button-active-light));
+  --color-menu-button-default-dark: rgb(var(--menu-button-default-dark));
+  --color-menu-button-active-dark: rgb(var(--menu-button-active-dark));
+  --color-menu-background-dark: rgb(var(--menu-background-dark));
+  --color-button-primary-background-light: rgb(
+    var(--button-primary-background-light)
+  );
+  --color-button-primary-text-light: rgb(var(--button-primary-text-light));
+  --color-button-primary-background-dark: var(--button-primary-background-dark);
+  --color-button-primary-text-dark: var(--button-primary-text-dark);
+  --color-button-secondary-background-light: var(
+    --button-secondary-background-light
+  );
+  --color-button-secondary-text-light: var(--button-secondary-text-light);
+  --color-button-secondary-border-light: var(--button-secondary-border-light);
+  --color-button-secondary-background-dark: var(
+    --button-secondary-background-dark
+  );
+  --color-button-secondary-text-dark: rgb(var(--button-secondary-text-dark));
+  --color-button-secondary-border-dark: rgb(
+    var(--button-secondary-border-dark)
+  );
+  --color-button-tertiary-background-light: var(
+    --button-tertiary-background-light
+  );
+  --color-button-tertiary-text-light: rgb(var(--button-tertiary-text-light));
+  --color-button-tertiary-border-light: rgb(
+    var(--button-tertiary-border-light)
+  );
+  --color-button-tertiary-background-dark: var(
+    --button-tertiary-background-dark
+  );
+  --color-button-tertiary-text-dark: var(--button-tertiary-text-dark);
+  --color-button-tertiary-border-dark: var(--button-tertiary-border-dark);
+  --color-button-quaternary-outline-light: rgb(
+    var(--button-quaternary-outline-light)
+  );
+  --color-button-quaternary-text-light: rgb(
+    var(--button-quaternary-text-light)
+  );
+  --color-button-quaternary-outline-dark: var(--button-quaternary-outline-dark);
+  --color-button-quaternary-text-dark: var(--button-quaternary-text-dark);
+  --color-ladder-background-light: var(--ladder-background-light);
+  --color-ladder-pill-background-light: rgb(
+    var(--ladder-pill-background-light)
+  );
+  --color-ladder-pill-border-light: var(--ladder-pill-border-light);
+  --color-ladder-pill-text-b-light: var(--ladder-pill-text-b-light);
+  --color-ladder-pill-text-c-light: var(--ladder-pill-text-c-light);
+  --color-ladder-pill-text-d-light: var(--ladder-pill-text-d-light);
+  --color-ladder-pill-text-e-light: var(--ladder-pill-text-e-light);
+  --color-ladder-pill-text-braintree-light: var(
+    --ladder-pill-text-braintree-light
+  );
+  --color-ladder-pill-text-ashmont-light: var(--ladder-pill-text-ashmont-light);
+  --color-ladder-pill-text-blueline-light: var(
+    --ladder-pill-text-blueline-light
+  );
+  --color-ladder-pill-text-orangeline-light: var(
+    --ladder-pill-text-orangeline-light
+  );
+  --color-ladder-pill-text-b-dark: rgb(var(--ladder-pill-text-b-dark));
+  --color-ladder-pill-text-c-dark: rgb(var(--ladder-pill-text-c-dark));
+  --color-ladder-pill-text-d-dark: rgb(var(--ladder-pill-text-d-dark));
+  --color-ladder-pill-text-e-dark: rgb(var(--ladder-pill-text-e-dark));
+  --color-ladder-pill-text-braintree-dark: rgb(
+    var(--ladder-pill-text-braintree-dark)
+  );
+  --color-ladder-pill-text-ashmont-dark: rgb(
+    var(--ladder-pill-text-ashmont-dark)
+  );
+  --color-ladder-pill-text-blueline-dark: rgb(
+    var(--ladder-pill-text-blueline-dark)
+  );
+  --color-ladder-pill-text-orangeline-dark: rgb(
+    var(--ladder-pill-text-orangeline-dark)
+  );
+  --color-ladder-pill-nonrev-border-light: rgb(
+    var(--ladder-pill-nonrev-border-light)
+  );
+  --color-ladder-pill-nonrev-background-light: var(
+    --ladder-pill-nonrev-background-light
+  );
+  --color-ladder-pill-nonrev-text-light: var(--ladder-pill-nonrev-text-light);
+  --color-ladder-pill-nonrev-border-dark: rgb(
+    var(--ladder-pill-nonrev-border-dark)
+  );
+  --color-ladder-pill-nonrev-background-dark: rgb(
+    var(--ladder-pill-nonrev-background-dark)
+  );
+  --color-ladder-pill-nonrev-text-dark: rgb(
+    var(--ladder-pill-nonrev-text-dark)
+  );
+  --color-ladder-pill-background-dark: rgb(var(--ladder-pill-background-dark));
+  --color-ladder-pill-border-dark: var(--ladder-pill-border-dark);
+  --color-ladder-route-ladder-light: var(--ladder-route-ladder-light);
+  --color-ladder-text-primary-light: var(--ladder-text-primary-light);
+  --color-ladder-text-secondary-light: var(--ladder-text-secondary-light);
+  --color-ladder-text-unselected-branch-light: rgb(
+    var(--ladder-text-unselected-branch-light)
+  );
+  --color-ladder-text-selected-branch-light: rgb(
+    var(--ladder-text-selected-branch-light)
+  );
+  --color-ladder-text-primary-dark: rgb(var(--ladder-text-primary-dark));
+  --color-ladder-text-secondary-dark: rgb(var(--ladder-text-secondary-dark));
+  --color-ladder-text-unselected-branch-dark: rgb(
+    var(--ladder-text-unselected-branch-dark)
+  );
+  --color-ladder-text-selected-branch-dark: rgb(
+    var(--ladder-text-selected-branch-dark)
+  );
+  --color-ladder-station-marker-light: var(--ladder-station-marker-light);
+  --color-ladder-branch-picker-inactive-bg-light: rgb(
+    var(--ladder-branch-picker-inactive-bg-light)
+  );
+  --color-ladder-branch-picker-active-bg-light: rgb(
+    var(--ladder-branch-picker-active-bg-light)
+  );
+  --color-ladder-branch-picker-alewife-dot-light: rgb(
+    var(--ladder-branch-picker-alewife-dot-light)
+  );
+  --color-ladder-branch-picker-active-dot-light: rgb(
+    var(--ladder-branch-picker-active-dot-light)
+  );
+  --color-ladder-branch-picker-inactive-bg-dark: rgb(
+    var(--ladder-branch-picker-inactive-bg-dark)
+  );
+  --color-ladder-branch-picker-active-bg-dark: rgb(
+    var(--ladder-branch-picker-active-bg-dark)
+  );
+  --color-ladder-branch-picker-alewife-dot-dark: rgb(
+    var(--ladder-branch-picker-alewife-dot-dark)
+  );
+  --color-ladder-branch-picker-active-dot-dark: rgb(
+    var(--ladder-branch-picker-active-dot-dark)
+  );
+  --color-ladder-background-dark: rgb(var(--ladder-background-dark));
+  --color-ladder-route-ladder-dark: rgb(var(--ladder-route-ladder-dark));
+  --color-ladder-station-marker-dark: rgb(var(--ladder-station-marker-dark));
+  --color-trainsheet-background-light: var(--trainsheet-background-light);
+  --color-trainsheet-now-zone-background-light: var(
+    --trainsheet-now-zone-background-light
+  );
+  --color-trainsheet-now-zone-border-light: var(
+    --trainsheet-now-zone-border-light
+  );
+  --color-trainsheet-now-zone-background-dark: var(
+    --trainsheet-now-zone-background-dark
+  );
+  --color-trainsheet-now-zone-border-dark: var(
+    --trainsheet-now-zone-border-dark
+  );
+  --color-trainsheet-background-dark: var(--trainsheet-background-dark);
+  --color-drawer-background-light: rgb(var(--drawer-background-light));
+  --color-drawer-border-light: var(--drawer-border-light);
+  --color-drawer-exit-icon-light: var(--drawer-exit-icon-light);
+  --color-drawer-background-dark: var(--drawer-background-dark);
+  --color-drawer-border-dark: var(--drawer-border-dark);
+  --color-drawer-exit-icon-dark: rgb(var(--drawer-exit-icon-dark));
+  --color-card-background-light: rgb(var(--card-background-light));
+  --color-card-border-light: var(--card-border-light);
+  --color-card-header-light: var(--card-header-light);
+  --color-card-background-dark: var(--card-background-dark);
+  --color-card-border-dark: var(--card-border-dark);
+  --color-card-header-dark: var(--card-header-dark);
+  --color-inputField-search-background-light: var(
+    --input-field-search-background-light
+  );
+  --color-inputField-search-border-light: var(
+    --input-field-search-border-light
+  );
+  --color-inputField-search-text-type-in-light: rgb(
+    var(--input-field-search-text-type-in-light)
+  );
+  --color-inputField-search-text-placeholder-light: rgb(
+    var(--input-field-search-text-placeholder-light)
+  );
+  --color-inputField-search-text-type-in-dark: rgb(
+    var(--input-field-search-text-type-in-dark)
+  );
+  --color-inputField-search-text-placeholder-dark: rgb(
+    var(--input-field-search-text-placeholder-dark)
+  );
+  --color-inputField-search-background-dark: var(
+    --input-field-search-background-dark
+  );
+  --color-inputField-search-border-dark: var(--input-field-search-border-dark);
+  --color-popup-background-light: rgb(var(--popup-background-light));
+  --color-popup-background-dark: rgb(var(--popup-background-dark));
+  --color-tps-background-light: var(--tps-bg-light);
+  --color-tps-background-dark: var(--tps-bg-dark);
+
+  --animate-dash-spin-ccw: dashoffset-spin 2s linear infinite;
+  --animate-dash-spin-cw: dashoffset-spin 3s linear infinite reverse;
+  --animate-slide-in-from-left: slide-in-from-left 0.25s;
+  --animate-train-label-search-result: train-label-search-result 2s ease-in-out
+    infinite alternate;
+  --animate-train-label-search-result-branch: train-label-search-result-branch
+    2s ease-in-out infinite alternate;
+  --animate-train-label-search-result-car-id: train-label-search-result-car-id
+    2s ease-in-out infinite alternate;
+  --animate-train-label-search-result-light: train-label-search-result-light 2s
+    ease-in-out infinite alternate;
+  --animate-train-label-search-result-light-branch: train-label-search-result-light-branch
+    2s ease-in-out infinite alternate;
+
+  @keyframes dashoffset-spin {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes slide-in-from-left {
+    0% {
+      transform: translateX(-100vh);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  @keyframes train-label-search-result {
+    0% {
+      background-color: rgb(var(--color-branch));
+    }
+    100% {
+      background-color: --theme(--color-glides-blue-900);
+    }
+  }
+  @keyframes train-label-search-result-branch {
+    0% {
+      background-color: rgb(var(--custom-colors-glides-blue-700));
+      color: rgb(var(--color-branch));
+    }
+    100% {
+      background-color: rgb(var(--color-branch));
+      color: rgb(var(--custom-colors-glides-blue-900));
+    }
+  }
+  @keyframes train-label-search-result-car-id {
+    0% {
+      color: --theme(--color-glides-blue-700);
+    }
+    100% {
+      color: rgb(var(--color-branch));
+    }
+  }
+  @keyframes train-label-search-result-light {
+    0% {
+      background-color: rgb(var(--color-branch));
+    }
+    100% {
+      background-color: var(--color-white);
+    }
+  }
+  @keyframes train-label-search-result-light-branch {
+    0% {
+      background-color: var(--color-slate-800);
+      color: rgb(var(--color-branch));
+    }
+    100% {
+      background-color: rgb(var(--color-branch));
+      color: var(--color-slate-800);
+    }
+  }
+}
