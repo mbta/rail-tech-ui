@@ -14,6 +14,33 @@ npm test
 npm run watch
 ```
 
+The watcher copies CSS at startup. Restart it after changing files in
+`assets/css/`.
+
+## Using the Tailwind theme
+
+For Tailwind CSS 4, import the shared theme after Tailwind in your app's CSS:
+
+```css
+@import "tailwindcss";
+@import "rail-tech-ui/dist/css/theme.css";
+
+/* Adjust this path relative to your stylesheet. */
+@source "../node_modules/rail-tech-ui/dist/src";
+```
+
+The theme imports the base, ops, light, and dark Figma variables; remove any
+separate imports of those files when migrating. `@source` ensures Tailwind
+scans the library's bundled components, in addition to your app's own source.
+App-specific variants and utilities must still be configured by the app.
+For example, Orbit also defines its light/dark variants, branch-color
+utilities, layout tokens, and plugins. Do not remove an app's existing
+configuration until those app-specific settings have been migrated.
+
+The `railTechUITheme` JavaScript export and `src/tailwind.config.ts` remain
+available as the legacy preset for existing consumers. New Tailwind 4 consumers
+should use the CSS import instead of loading that preset.
+
 ## Building Figma Tokens
 
 ### Downloading from Figma
@@ -28,8 +55,10 @@ npm run watch
 
 1. Unzip the `design-tokens.zip` file previously downloaded
 1. Copy the contents above to `assets/figma-tokens/` (overwriting existing files)
-1. Run `npm run process-tokens` to invoke `process-figma-tokens.ts`, which will generate `variables.*.css` stylesheets in `assets/css/`, as well as `tokens.js`, which will be used to build the Tailwind theme
-1. Manually update `tailwind.config.ts` following the hierarchy and casing conventions for keys, using the values defined in `tokens.js`
+1. Run `npm run process-tokens` to generate the `variables.*.css` stylesheets, `assets/css/theme.colors.css` (imported by `theme.css`), and `assets/js/tokens.ts` (legacy). Do not edit generated files directly.
+1. If legacy consumers must be supported, also update `src/tailwind.config.ts` for new tokens.
+
+When rail-tech-ui builds (`build.ts`) it copies CSS files to `dist/css` which makes styling available for consumer applications to use.
 
 **Note**: Running `npm run process-tokens` may result in warnings complaining that "filtered out token references were found". These are generally safe to ignore.
 

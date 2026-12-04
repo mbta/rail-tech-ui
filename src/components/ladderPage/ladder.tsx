@@ -256,26 +256,26 @@ const StationList = ({
             {station.arrowLeft === "down" && (
               <div
                 data-testid="ladder-station-arrow-left-down"
-                className="light:border-t-ladder-route-ladder-light light:border-l-ladder-background-light light:border-r-ladder-background-light absolute bottom-0 left-[-18px] h-0 w-0 translate-y-6 border-l-[15px] border-r-[15px] border-t-[25px] dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark dark:border-t-glides-blue-900"
+                className="light:border-t-ladder-route-ladder-light light:border-l-ladder-background-light light:border-r-ladder-background-light border-l-15 border-r-15 border-t-25 absolute bottom-0 left-[-18px] h-0 w-0 translate-y-6 dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark dark:border-t-glides-blue-900"
               />
             )}
             {station.arrowLeft === "up" && (
               <div
                 data-testid="ladder-station-arrow-left-up"
-                className="light:border-b-ladder-route-ladder-light light:border-b-ladder-background-light light:border-l-ladder-background-light light:border-r-ladder-background-light absolute bottom-0 left-[-18px] h-0 w-0 -translate-y-6 border-b-[25px] border-l-[15px] border-r-[15px] dark:border-b-ladder-background-dark dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark"
+                className="light:border-b-ladder-route-ladder-light light:border-b-ladder-background-light light:border-l-ladder-background-light light:border-r-ladder-background-light border-b-25 border-l-15 border-r-15 absolute bottom-0 left-[-18px] h-0 w-0 -translate-y-6 dark:border-b-ladder-background-dark dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark"
               />
             )}
 
             {station.arrowRight === "down" && (
               <div
                 data-testid="ladder-station-arrow-right-down"
-                className="light:border-t-ladder-route-ladder-light light:border-l-ladder-background-light light:border-r-ladder-background-light absolute bottom-0 right-[-18px] h-0 w-0 translate-y-6 border-l-[15px] border-r-[15px] border-t-[25px] dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark dark:border-t-glides-blue-900"
+                className="light:border-t-ladder-route-ladder-light light:border-l-ladder-background-light light:border-r-ladder-background-light border-l-15 border-r-15 border-t-25 absolute bottom-0 right-[-18px] h-0 w-0 translate-y-6 dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark dark:border-t-glides-blue-900"
               />
             )}
             {station.arrowRight === "up" && (
               <div
                 data-testid="ladder-station-arrow-right-up"
-                className="light:border-b-ladder-route-ladder-light light:border-l-ladder-background-light light:border-r-ladder-background-light absolute right-[-18px] h-0 w-0 -translate-y-6 border-b-[25px] border-l-[15px] border-r-[15px] dark:border-b-glides-blue-900 dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark"
+                className="light:border-b-ladder-route-ladder-light light:border-l-ladder-background-light light:border-r-ladder-background-light border-b-25 border-l-15 border-r-15 absolute right-[-18px] h-0 w-0 -translate-y-6 dark:border-b-glides-blue-900 dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark"
               />
             )}
 
@@ -530,10 +530,10 @@ const Dot = ({
 }): ReactElement => (
   <div
     className={className([
-      "bg-glides-branch ring-glides-branch/[.33] pointer-events-none absolute mx-[-5px] h-[10px] w-[10px] -translate-y-1/2 rounded-full ring-4",
+      "bg-glides-branch ring-glides-branch/33 pointer-events-none absolute mx-[-5px] h-[10px] w-[10px] -translate-y-1/2 rounded-full ring-4",
       isTripRevenue(trainWithHeights.trip)
         ? color
-        : "bg-glides-gray-300 ring-glides-gray-300/[.33]",
+        : "ring-glides-gray-300/33 bg-glides-gray-300",
     ])}
     style={{
       top: `${trainWithHeights.dotPx}px`,
@@ -582,7 +582,7 @@ const LabelButton = ({
       disabled={!clickable}
       ref={buttonRef}
       className={className([
-        "absolute mx-[-21px] -translate-y-1/2",
+        "absolute mx-[-21px] -translate-y-1/2 enabled:cursor-pointer",
         highlight ? "z-object" : null,
       ])}
       onClick={(e) => {

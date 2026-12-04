@@ -258,22 +258,6 @@ export default {
       "border-dark": "var(--ladder-pill-border-dark)",
     },
     "route-ladder-light": "var(--ladder-route-ladder-light)",
-    "station-marker-light": "var(--ladder-station-marker-light)",
-    text: {
-      "primary-light": "var(--ladder-text-primary-light)",
-      "secondary-light": "var(--ladder-text-secondary-light)",
-      "unselected-branch-light":
-        "rgb(var(--ladder-text-unselected-branch-light) / <alpha-value>)",
-      "selected-branch-light":
-        "rgb(var(--ladder-text-selected-branch-light) / <alpha-value>)",
-      "primary-dark": "rgb(var(--ladder-text-primary-dark) / <alpha-value>)",
-      "secondary-dark":
-        "rgb(var(--ladder-text-secondary-dark) / <alpha-value>)",
-      "unselected-branch-dark":
-        "rgb(var(--ladder-text-unselected-branch-dark) / <alpha-value>)",
-      "selected-branch-dark":
-        "rgb(var(--ladder-text-selected-branch-dark) / <alpha-value>)",
-    },
     "branch-picker": {
       "inactive-bg-light":
         "rgb(var(--ladder-branch-picker-inactive-bg-light) / <alpha-value>)",
@@ -291,6 +275,22 @@ export default {
         "rgb(var(--ladder-branch-picker-alewife-dot-dark) / <alpha-value>)",
       "active-dot-dark":
         "rgb(var(--ladder-branch-picker-active-dot-dark) / <alpha-value>)",
+    },
+    "station-marker-light": "var(--ladder-station-marker-light)",
+    text: {
+      "primary-light": "var(--ladder-text-primary-light)",
+      "secondary-light": "var(--ladder-text-secondary-light)",
+      "unselected-branch-light":
+        "rgb(var(--ladder-text-unselected-branch-light) / <alpha-value>)",
+      "selected-branch-light":
+        "rgb(var(--ladder-text-selected-branch-light) / <alpha-value>)",
+      "primary-dark": "rgb(var(--ladder-text-primary-dark) / <alpha-value>)",
+      "secondary-dark":
+        "rgb(var(--ladder-text-secondary-dark) / <alpha-value>)",
+      "unselected-branch-dark":
+        "rgb(var(--ladder-text-unselected-branch-dark) / <alpha-value>)",
+      "selected-branch-dark":
+        "rgb(var(--ladder-text-selected-branch-dark) / <alpha-value>)",
     },
     "search-result": {
       "highlight-light": "var(--ladder-search-result-highlight-light)",
@@ -318,9 +318,11 @@ export default {
     "background-light": "rgb(var(--drawer-background-light) / <alpha-value>)",
     "border-light": "var(--drawer-border-light)",
     "exit-icon-light": "var(--drawer-exit-icon-light)",
+    "swing-off-highlight-light": "var(--drawer-swing-off-highlight-light)",
     "background-dark": "var(--drawer-background-dark)",
     "border-dark": "var(--drawer-border-dark)",
     "exit-icon-dark": "rgb(var(--drawer-exit-icon-dark) / <alpha-value>)",
+    "swing-off-highlight-dark": "var(--drawer-swing-off-highlight-dark)",
   },
   card: {
     "background-light": "rgb(var(--card-background-light) / <alpha-value>)",
@@ -331,6 +333,9 @@ export default {
     "header-dark": "var(--card-header-dark)",
   },
   inputField: {
+    "background-light":
+      "rgb(var(--input-field-background-light) / <alpha-value>)",
+    "border-light": "var(--input-field-border-light)",
     search: {
       "background-light": "var(--input-field-search-background-light)",
       "border-light": "var(--input-field-search-border-light)",
@@ -347,6 +352,8 @@ export default {
       "background-dark": "var(--input-field-search-background-dark)",
       "border-dark": "var(--input-field-search-border-dark)",
     },
+    "background-dark": "var(--input-field-background-dark)",
+    "border-dark": "var(--input-field-border-dark)",
   },
   popup: {
     "background-light": "rgb(var(--popup-background-light) / <alpha-value>)",
