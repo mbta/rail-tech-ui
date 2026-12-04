@@ -157,7 +157,10 @@ const TrainConsist = ({
           index === 0 ? "text-base" : "text-sm",
           highlight ? "animate-train-label-search-result-car-id" : null,
         ])}
-        key={carId}
+        // TODO: investigate whether we can use car ID here (ensure that
+        // duplicate car IDs cannot be passed down)
+        /* eslint-disable @eslint-react/no-array-index-key */
+        key={index}
       >
         {labelRemap ? labelRemap(carId) : carId}
       </div>
