@@ -365,6 +365,8 @@ function themeColorName(path: string[]): string {
   const [root, ...rest] = path.map((part) => part.toLowerCase());
   if (root === "custom-colors") return rest.join("-");
   if (root === "light-rail" && rest.length >= 2) {
+    // For light-rail theme, if the first part of the name repeats the branch, remove it.
+    // i.e in Ops Mode 1.json, a token with path light-rail/b/b-branch becomes light-rail/b/branch.
     const [branch, ...name] = rest;
     if (name[0].startsWith(`${branch}-`)) {
       name[0] = name[0].slice(branch.length + 1);
@@ -390,6 +392,8 @@ function generateThemeColors(tokens: Token[]): string[] {
   const colors = new Map<string, string>();
   for (const token of tokens) {
     const path = token.path;
+    // look specifically for color tokens, exclude native tailwind colors that are only used
+    // in Figma to accurately represent colors available when using Tailwind CSS.
     if (token.$type !== "color" || !path || path[0] === "tailwind-colors") {
       continue;
     }
