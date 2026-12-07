@@ -29,13 +29,9 @@ For Tailwind CSS 4, import the shared theme after Tailwind in your app's CSS:
 @source "../node_modules/rail-tech-ui/dist/src";
 ```
 
-The theme imports the base, ops, light, and dark Figma variables; remove any
-separate imports of those files when migrating. `@source` ensures Tailwind
+The theme imports the base, ops, light, and dark Figma variables. `@source` ensures Tailwind
 scans the library's bundled components, in addition to your app's own source.
-App-specific variants and utilities must still be configured by the app.
-For example, Orbit also defines its light/dark variants, branch-color
-utilities, layout tokens, and plugins. Do not remove an app's existing
-configuration until those app-specific settings have been migrated.
+App-specific variants (light/dark) and plugins (branch-color, hero icons) must still be configured by the app.
 
 The `railTechUITheme` JavaScript export and `src/tailwind.config.ts` remain
 available as the legacy preset for existing consumers. New Tailwind 4 consumers
