@@ -297,7 +297,7 @@ const StationList = ({
             ) : null}
             <button
               className={className([
-                "-translate-y-1/2 rounded",
+                "-translate-y-1/2 whitespace-pre-line rounded",
                 isSelected
                   ? "light:-ml-7 light:w-[calc(100%+3.5rem)] light:rounded-full light:border light:border-slate-300 light:bg-white light:py-2 light:text-slate-900 light:outline light:outline-2 light:outline-offset-2 light:outline-alt-blue-700 dark:w-full dark:bg-glides-gray-200 dark:text-glides-blue-700"
                   : "light:text-slate-800 mx-auto w-full dark:text-glides-gray-200",
