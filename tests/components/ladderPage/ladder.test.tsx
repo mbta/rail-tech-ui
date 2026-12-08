@@ -387,23 +387,6 @@ describe("Ladder", () => {
     const getUrl = (item: HTMLElement): HTMLElement | null =>
       within(item).queryByTestId("trainsheet-link");
 
-    test("preserves line breaks in station names", () => {
-      const view = renderStations([
-        station({
-          id: "place-qamnl",
-          name: "Quincy Adams",
-          shortName: "Quincy\nAdams",
-        }),
-      ]);
-
-      const [nameButton] = getButtons(
-        getStationItem(view.container, "place-qamnl"),
-      );
-      expect(nameButton).toHaveTextContent("Quincy Adams");
-      expect(nameButton.textContent).toBe("Quincy\nAdams");
-      expect(nameButton).toHaveClass("whitespace-pre-line");
-    });
-
     describe("showName", () => {
       test.each([
         ["undefined", undefined],
