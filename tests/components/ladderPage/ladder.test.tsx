@@ -388,10 +388,16 @@ describe("Ladder", () => {
       within(item).queryByTestId("trainsheet-link");
 
     test("preserves line breaks in station names", () => {
-      const view = renderStations([station({ shortName: "Quincy\nAdams" })]);
+      const view = renderStations([
+        station({
+          id: "place-qamnl",
+          name: "Quincy Adams",
+          shortName: "Quincy\nAdams",
+        }),
+      ]);
 
       const [nameButton] = getButtons(
-        getStationItem(view.container, "place-kencl"),
+        getStationItem(view.container, "place-qamnl"),
       );
       expect(nameButton).toHaveTextContent("Quincy Adams");
       expect(nameButton.textContent).toBe("Quincy\nAdams");
