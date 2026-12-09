@@ -221,10 +221,10 @@ const StationList = ({
     "absolute top-0 inline-block h-[1.2rem] w-[1.2rem] -translate-y-1/2 rounded-full border-4 border-solid",
   ]);
   const selectedStopClass = className([
-    "light:border-alt-blue-700 light:bg-white dark:border-glides-gray-400 dark:bg-glides-gray-200",
+    "dark:border-glides-gray-400 dark:bg-glides-gray-200 light:border-alt-blue-700 light:bg-white",
   ]);
   const unselectedStopClass = className([
-    "light:border-slate-300 light:bg-slate-100 dark:border-glides-blue-900 dark:bg-glides-blue-700",
+    "dark:border-glides-blue-900 dark:bg-glides-blue-700 light:border-slate-300 light:bg-slate-100",
   ]);
   // filter down to actual stations, removing the arrow listings. used for
   // trainsheet link orientation.
@@ -233,7 +233,7 @@ const StationList = ({
   );
   return (
     <ul
-      className="light:border-slate-200 mx-auto w-32 border-0 border-x-[6px] border-solid dark:border-glides-blue-900"
+      className="mx-auto w-32 border-0 border-x-[6px] border-solid dark:border-glides-blue-900 light:border-slate-200"
       aria-label="Stations"
     >
       {eastToWestStations.map((station, index) => {
@@ -256,26 +256,26 @@ const StationList = ({
             {station.arrowLeft === "down" && (
               <div
                 data-testid="ladder-station-arrow-left-down"
-                className="light:border-t-ladder-route-ladder-light light:border-l-ladder-background-light light:border-r-ladder-background-light border-l-15 border-r-15 border-t-25 absolute bottom-0 left-[-18px] h-0 w-0 translate-y-6 dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark dark:border-t-glides-blue-900"
+                className="absolute bottom-0 left-[-18px] h-0 w-0 translate-y-6 border-t-25 border-r-15 border-l-15 dark:border-t-glides-blue-900 dark:border-r-ladder-background-dark dark:border-l-ladder-background-dark light:border-t-ladder-route-ladder-light light:border-r-ladder-background-light light:border-l-ladder-background-light"
               />
             )}
             {station.arrowLeft === "up" && (
               <div
                 data-testid="ladder-station-arrow-left-up"
-                className="light:border-b-ladder-route-ladder-light light:border-b-ladder-background-light light:border-l-ladder-background-light light:border-r-ladder-background-light border-b-25 border-l-15 border-r-15 absolute bottom-0 left-[-18px] h-0 w-0 -translate-y-6 dark:border-b-ladder-background-dark dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark"
+                className="absolute bottom-0 left-[-18px] h-0 w-0 -translate-y-6 border-r-15 border-b-25 border-l-15 dark:border-r-ladder-background-dark dark:border-b-ladder-background-dark dark:border-l-ladder-background-dark light:border-r-ladder-background-light light:border-b-ladder-background-light light:border-b-ladder-route-ladder-light light:border-l-ladder-background-light"
               />
             )}
 
             {station.arrowRight === "down" && (
               <div
                 data-testid="ladder-station-arrow-right-down"
-                className="light:border-t-ladder-route-ladder-light light:border-l-ladder-background-light light:border-r-ladder-background-light border-l-15 border-r-15 border-t-25 absolute bottom-0 right-[-18px] h-0 w-0 translate-y-6 dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark dark:border-t-glides-blue-900"
+                className="absolute right-[-18px] bottom-0 h-0 w-0 translate-y-6 border-t-25 border-r-15 border-l-15 dark:border-t-glides-blue-900 dark:border-r-ladder-background-dark dark:border-l-ladder-background-dark light:border-t-ladder-route-ladder-light light:border-r-ladder-background-light light:border-l-ladder-background-light"
               />
             )}
             {station.arrowRight === "up" && (
               <div
                 data-testid="ladder-station-arrow-right-up"
-                className="light:border-b-ladder-route-ladder-light light:border-l-ladder-background-light light:border-r-ladder-background-light border-b-25 border-l-15 border-r-15 absolute right-[-18px] h-0 w-0 -translate-y-6 dark:border-b-glides-blue-900 dark:border-l-ladder-background-dark dark:border-r-ladder-background-dark"
+                className="absolute right-[-18px] h-0 w-0 -translate-y-6 border-r-15 border-b-25 border-l-15 dark:border-r-ladder-background-dark dark:border-b-glides-blue-900 dark:border-l-ladder-background-dark light:border-r-ladder-background-light light:border-b-ladder-route-ladder-light light:border-l-ladder-background-light"
               />
             )}
 
@@ -299,8 +299,8 @@ const StationList = ({
               className={className([
                 "-translate-y-1/2 whitespace-pre-line rounded",
                 isSelected
-                  ? "light:-ml-7 light:w-[calc(100%+3.5rem)] light:rounded-full light:border light:border-slate-300 light:bg-white light:py-2 light:text-slate-900 light:outline light:outline-2 light:outline-offset-2 light:outline-alt-blue-700 dark:w-full dark:bg-glides-gray-200 dark:text-glides-blue-700"
-                  : "light:text-slate-800 mx-auto w-full dark:text-glides-gray-200",
+                  ? "dark:w-full dark:bg-glides-gray-200 dark:text-glides-blue-700 light:-ml-7 light:w-[calc(100%+3.5rem)] light:rounded-full light:border light:border-slate-300 light:bg-white light:py-2 light:text-slate-900 light:outline light:outline-2 light:outline-offset-2 light:outline-alt-blue-700"
+                  : "mx-auto w-full dark:text-glides-gray-200 light:text-slate-800",
               ])}
               disabled={station.showName === false}
               onClick={() => {
@@ -424,7 +424,7 @@ const TrainList = ({
   return (
     <ul
       className={className([
-        "pointer-events-none absolute bottom-0 top-0 w-[calc(50%-4rem+3px)]",
+        "pointer-events-none absolute top-0 bottom-0 w-[calc(50%-4rem+3px)]",
         directionId === DirectionId.Westbound ? "left-0" : "right-0",
       ])}
       aria-label={`Trains ${directionIdToString(directionId)}`}
@@ -533,7 +533,7 @@ const Dot = ({
       "bg-glides-branch ring-glides-branch/33 pointer-events-none absolute mx-[-5px] h-[10px] w-[10px] -translate-y-1/2 rounded-full ring-4",
       isTripRevenue(trainWithHeights.trip)
         ? color
-        : "ring-glides-gray-300/33 bg-glides-gray-300",
+        : "bg-glides-gray-300 ring-glides-gray-300/33",
     ])}
     style={{
       top: `${trainWithHeights.dotPx}px`,
