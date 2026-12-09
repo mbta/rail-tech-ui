@@ -102,7 +102,7 @@ const RouteIcon = ({
     return (
       <p
         className={className([
-          "s-[0.9375rem] flex items-center justify-center rounded-full text-center font-semibold",
+          "flex items-center justify-center rounded-full text-center font-semibold",
           primaryColor === "bg"
             ? "bg-glides-branch light:text-slate-800 dark:text-glides-blue-900"
             : "text-glides-branch light:bg-slate-800 dark:bg-glides-blue-700",
