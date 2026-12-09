@@ -35,16 +35,16 @@ export const LadderLabel = ({
         "rounded-4xl light:border light:border-slate-300 light:shadow-sm",
         revenue
           ? primaryColor === "bg"
-            ? "light:bg-white dark:bg-glides-blue-900"
+            ? "dark:bg-glides-blue-900 light:bg-white"
             : "bg-glides-branch"
           : primaryColor === "bg"
-            ? "light:border-glides-gray-500 light:bg-slate-100 border-2 border-solid dark:border-glides-gray-400"
-            : "light:bg-white dark:bg-glides-blue-900",
+            ? "border-2 border-solid dark:border-glides-gray-400 light:border-glides-gray-500 light:bg-slate-100"
+            : "dark:bg-glides-blue-900 light:bg-white",
         color,
         highlight
-          ? "ring-glides-branch/50 light:animate-train-label-search-result-light ring-8 dark:animate-train-label-search-result"
+          ? "ring-glides-branch/50 ring-8 dark:animate-train-label-search-result light:animate-train-label-search-result-light"
           : primaryColor === "route"
-            ? "light:ring-1 light:ring-inset light:ring-black/30"
+            ? "light:ring-1 light:ring-black/30 light:ring-inset"
             : null,
       ])}
     >
@@ -104,11 +104,11 @@ const RouteIcon = ({
         className={className([
           "flex items-center justify-center rounded-full text-center font-semibold",
           primaryColor === "bg"
-            ? "bg-glides-branch light:text-slate-800 dark:text-glides-blue-900"
-            : "text-glides-branch light:bg-slate-800 dark:bg-glides-blue-700",
+            ? "bg-glides-branch dark:text-glides-blue-900 light:text-slate-800"
+            : "text-glides-branch dark:bg-glides-blue-700 light:bg-slate-800",
           "h-[1.875rem] w-[1.875rem]",
           highlight
-            ? "light:animate-train-label-search-result-light-branch dark:animate-train-label-search-result-branch"
+            ? "dark:animate-train-label-search-result-branch light:animate-train-label-search-result-light-branch"
             : null,
         ])}
       >
@@ -143,9 +143,9 @@ const TrainConsist = ({
       "flex flex-none flex-col items-center justify-center",
       "w-[3.1875rem]",
       primaryColor === "bg"
-        ? "light:text-slate-800 dark:text-glides-branch"
+        ? "dark:text-glides-branch light:text-slate-800"
         : primaryColor === "nonrev"
-          ? "light:text-gray-600 dark:text-glides-gray-200"
+          ? "dark:text-glides-gray-200 light:text-gray-600"
           : "text-glides-blue-700",
     ])}
   >

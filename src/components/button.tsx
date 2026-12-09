@@ -42,7 +42,7 @@ export const Button = ({
     <button
       type={onClick === "submit" ? "submit" : "button"}
       className={className([
-        "relative select-none rounded font-semibold disabled:pointer-events-none disabled:cursor-not-allowed",
+        "relative rounded font-semibold select-none disabled:pointer-events-none disabled:cursor-not-allowed",
         colorStyles[type],
         sizeStyles[size],
         extraClassName,
@@ -53,7 +53,7 @@ export const Button = ({
       <div
         className={className([
           "flex flex-row items-center justify-center gap-2 leading-none no-underline",
-          loading ? "select-none text-transparent" : null,
+          loading ? "text-transparent select-none" : null,
         ])}
       >
         {children}
