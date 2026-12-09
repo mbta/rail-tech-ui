@@ -5,7 +5,7 @@ import { Spinner } from "src/components/icons/Spinner";
 type ButtonType = "primary" | "secondary" | "tertiary" | "quaternary";
 const colorStyles: Record<ButtonType, string> = {
   primary:
-    "light:bg-alt-blue-700 light:text-white light:hover:bg-alt-blue-700/75 dark:bg-blue-300 dark:text-slate-800 dark:hover:bg-blue-300/75",
+    "light:bg-alt-blue-700 light:text-white light:hover:bg-alt-blue-700/75 light:disabled:bg-alt-blue-700/40 dark:bg-blue-300 dark:text-slate-800 dark:hover:bg-blue-300/75 dark:disabled:bg-blue-300/40",
   secondary:
     "border border-current hover:bg-white/40 dark:text-white light:text-black light:hover:bg-slate-200/75",
   tertiary:
@@ -42,7 +42,7 @@ export const Button = ({
     <button
       type={onClick === "submit" ? "submit" : "button"}
       className={className([
-        "relative select-none rounded font-semibold disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-opacity-40",
+        "relative select-none rounded font-semibold disabled:pointer-events-none disabled:cursor-not-allowed",
         colorStyles[type],
         sizeStyles[size],
         extraClassName,

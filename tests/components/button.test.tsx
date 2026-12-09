@@ -48,6 +48,29 @@ describe("Button", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  test.each(["disabled", "loading"] as const)(
+    "dims the primary background when %s",
+    (state) => {
+      const view = render(
+        <Button
+          type="primary"
+          size="small"
+          onClick={jest.fn()}
+          disabled={state === "disabled"}
+          loading={state === "loading"}
+        >
+          Content
+        </Button>,
+      );
+      const button = view.getByRole("button");
+      expect(button).toBeDisabled();
+      expect(button).toHaveClass(
+        "light:disabled:bg-alt-blue-700/40",
+        "dark:disabled:bg-blue-300/40",
+      );
+    },
+  );
+
   test("loading=true shows a spinner", async () => {
     const view = render(
       <Button type="primary" size="small" onClick={jest.fn()} loading={true}>
