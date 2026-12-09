@@ -1,0 +1,6 @@
+/* Tooling-only entry point for prettier-plugin-tailwindcss. Consumers should import css/theme.css. */
+@import "tailwindcss";
+@import "./css/theme.css";
+
+@custom-variant light (&:where(html.light *));
+@custom-variant dark (&:where(html.dark *, html:not(.light):not(.dark) *));
