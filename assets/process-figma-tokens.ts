@@ -329,6 +329,7 @@ const tailwindConfig = {
       ],
       buildPath,
       files: [
+        // TODO: Remove legacy tailwindv3 support.
         {
           destination: "js/tokens.ts",
           format: "typescript/tailwind",
@@ -422,6 +423,7 @@ StyleDictionary.registerFormat({
     ),
 });
 
+// TODO: Remove legacy tailwindv3 support.
 // Register a custom format to output tokens as a TypeScript module
 StyleDictionary.registerFormat({
   name: "typescript/tailwind",
