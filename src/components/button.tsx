@@ -5,11 +5,11 @@ import { Spinner } from "src/components/icons/Spinner";
 type ButtonType = "primary" | "secondary" | "tertiary" | "quaternary";
 const colorStyles: Record<ButtonType, string> = {
   primary:
-    "light:bg-alt-blue-700 light:text-white light:hover:bg-alt-blue-700/75 dark:bg-blue-300 dark:text-slate-800 dark:hover:bg-blue-300/75",
+    "light:bg-alt-blue-700 light:text-white light:hover:bg-alt-blue-700/75 light:disabled:bg-alt-blue-700/40 dark:bg-blue-300 dark:text-slate-800 dark:hover:bg-blue-300/75 dark:disabled:bg-blue-300/40",
   secondary:
-    "border border-current hover:bg-white/[.4] dark:text-white light:text-black light:hover:bg-slate-200/75",
+    "border border-current hover:bg-white/40 dark:text-white light:text-black light:hover:bg-slate-200/75",
   tertiary:
-    "light:border light:border-alt-blue-700 light:text-alt-blue-700 light:hover:bg-alt-blue-700/25 dark:bg-blue-300/20 dark:text-blue-300 dark:hover:bg-blue-300/[.45]",
+    "light:border light:border-alt-blue-700 light:text-alt-blue-700 light:hover:bg-alt-blue-700/25 dark:bg-blue-300/20 dark:text-blue-300 dark:hover:bg-blue-300/45",
   quaternary:
     "border light:border-alt-blue-700 light:text-alt-blue-700 light:hover:bg-alt-blue-700/25 dark:border-blue-300 dark:text-blue-300 dark:hover:bg-blue-300/25",
 };
@@ -18,7 +18,7 @@ type ButtonSize = "small" | "medium" | "large";
 const sizeStyles: Record<ButtonSize, string> = {
   small: "h-8 px-2 text-xs",
   medium: "h-8 px-2 text-sm",
-  large: "h-10 min-w-[5rem] rounded-md px-4 text-base",
+  large: "h-10 min-w-20 rounded-md px-4 text-base",
 };
 
 export const Button = ({
@@ -42,7 +42,7 @@ export const Button = ({
     <button
       type={onClick === "submit" ? "submit" : "button"}
       className={className([
-        "relative select-none rounded font-semibold disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-opacity-40",
+        "relative rounded font-semibold select-none disabled:pointer-events-none disabled:cursor-not-allowed",
         colorStyles[type],
         sizeStyles[size],
         extraClassName,
@@ -53,7 +53,7 @@ export const Button = ({
       <div
         className={className([
           "flex flex-row items-center justify-center gap-2 leading-none no-underline",
-          loading ? "select-none text-transparent" : null,
+          loading ? "text-transparent select-none" : null,
         ])}
       >
         {children}

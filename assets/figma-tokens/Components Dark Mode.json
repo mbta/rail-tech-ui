@@ -156,6 +156,24 @@
       "$value": "{custom-colors.glides-blue.900}",
       "$type": "color"
     },
+    "branch picker": {
+      "inactive-bg": {
+        "$value": "{custom-colors.glides-blue.600}",
+        "$type": "color"
+      },
+      "active-bg": {
+        "$value": "{custom-colors.glides-blue.400}",
+        "$type": "color"
+      },
+      "alewife dot": {
+        "$value": "{custom-colors.glides-blue.400}",
+        "$type": "color"
+      },
+      "active-dot": {
+        "$value": "{custom-colors.glides-blue.700}",
+        "$type": "color"
+      }
+    },
     "station marker": {
       "$value": "{custom-colors.glides-blue.900}",
       "$type": "color"
@@ -174,24 +192,6 @@
         "$type": "color"
       },
       "selected branch": {
-        "$value": "{custom-colors.glides-blue.700}",
-        "$type": "color"
-      }
-    },
-    "branch picker": {
-      "inactive-bg": {
-        "$value": "{custom-colors.glides-blue.600}",
-        "$type": "color"
-      },
-      "active-bg": {
-        "$value": "{custom-colors.glides-blue.400}",
-        "$type": "color"
-      },
-      "alewife dot": {
-        "$value": "{custom-colors.glides-blue.400}",
-        "$type": "color"
-      },
-      "active-dot": {
         "$value": "{custom-colors.glides-blue.700}",
         "$type": "color"
       }
@@ -235,6 +235,10 @@
     "exit icon": {
       "$value": "{custom-colors.glides-gray.200}",
       "$type": "color"
+    },
+    "swing-off-highlight": {
+      "$value": "{tailwind-colors.slate.700}",
+      "$type": "color"
     }
   },
   "card": {
@@ -252,6 +256,14 @@
     }
   },
   "input field": {
+    "background": {
+      "$value": "{tailwind-colors.slate.700}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{tailwind-colors.slate.600}",
+      "$type": "color"
+    },
     "search": {
       "background": {
         "$value": "{tailwind-colors.slate.700}",
