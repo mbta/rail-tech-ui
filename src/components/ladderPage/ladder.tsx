@@ -581,6 +581,7 @@ const LabelButton = ({
       trainWithHeights.directionId,
     ],
   );
+
   return (
     <button
       disabled={!clickable}
@@ -615,6 +616,7 @@ const LabelButton = ({
         labelMode={mode}
         labelRemap={labelRemap}
         renderAccessory={renderAccessory}
+        destinationText={trainWithHeights.destinationText ?? undefined}
       />
     </button>
   );
