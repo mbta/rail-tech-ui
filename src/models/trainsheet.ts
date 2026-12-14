@@ -1,9 +1,11 @@
 export interface ManualTripEnd {
   revenue: boolean;
+  endStation: string;
 }
 
 export interface ScheduledTripEnd {
   revenue: boolean;
+  endStation: string;
 }
 
 export interface TripEnd {

@@ -15,6 +15,7 @@ export const LadderLabel = ({
   routeOnRight,
   highlight = false,
   renderAccessory,
+  destinationText,
 }: {
   consist: Consist;
   letter: string;
@@ -26,6 +27,7 @@ export const LadderLabel = ({
   routeOnRight?: boolean;
   highlight?: boolean;
   renderAccessory?: () => ReactNode;
+  destinationText?: string;
 }): ReactElement => {
   return (
     <div
@@ -51,6 +53,9 @@ export const LadderLabel = ({
       {routeOnRight ? (
         <>
           {renderAccessory !== undefined && renderAccessory()}
+          {destinationText && (
+            <DestinationText destinationText={destinationText} />
+          )}
           <TrainConsist
             consist={consist}
             n={labelMode === "lead" ? 1 : undefined}
@@ -80,12 +85,32 @@ export const LadderLabel = ({
             highlight={highlight}
             labelRemap={labelRemap}
           />
+          {destinationText && (
+            <DestinationText destinationText={destinationText} />
+          )}
           {renderAccessory !== undefined && renderAccessory()}
         </>
       )}
     </div>
   );
 };
+
+const DestinationText = ({ destinationText }: { destinationText: string }) => (
+  <div className={className(["py-0.5"])}>
+    <div className="min-h-3">
+      <div
+        className={className([
+          "content-center rounded-full px-1 py-0.5 text-center text-xs font-bold",
+          // TODO: Use correct token-based text color class names
+          "dark:bg-slate-50 dark:text-glides-blue-900",
+          "light:bg-slate-800 light:text-white",
+        ])}
+      >
+        📍 {destinationText}
+      </div>
+    </div>
+  </div>
+);
 
 const RouteIcon = ({
   letter,
