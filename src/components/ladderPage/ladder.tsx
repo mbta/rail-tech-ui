@@ -94,6 +94,7 @@ export const Ladder = ({
   eastToWestStations,
   interLadderStationIds,
   getInitialPredictionsDirection,
+  renderAccessoryForStation,
   renderAccessoryForTrainLoc,
   trainHeightOptions = {},
 }: {
@@ -117,6 +118,7 @@ export const Ladder = ({
   eastToWestStations: Station[];
   interLadderStationIds?: StationId[];
   getInitialPredictionsDirection: () => DirectionId;
+  renderAccessoryForStation?: (station: Station) => ReactNode;
   renderAccessoryForTrainLoc?: PillAccessoryRenderer;
   trainHeightOptions?: Partial<TrainHeightOptions>;
 }): ReactElement => {
@@ -164,6 +166,7 @@ export const Ladder = ({
           stationSelection={stationSelection}
           setStationSelection={setStationSelection}
           getInitialPredictionsDirection={getInitialPredictionsDirection}
+          renderAccessoryForStation={renderAccessoryForStation}
         />
         <TrainList
           trainsClickable={trainsClickable}
@@ -210,12 +213,14 @@ const StationList = ({
   stationSelection,
   setStationSelection,
   getInitialPredictionsDirection,
+  renderAccessoryForStation,
 }: {
   zoom: number;
   eastToWestStations: Station[];
   stationSelection: StationSelection | null;
   setStationSelection: Dispatch<StationSelection | null>;
   getInitialPredictionsDirection: () => DirectionId;
+  renderAccessoryForStation?: (station: Station) => ReactNode;
 }): ReactElement => {
   const stopClass = className([
     "absolute top-0 inline-block h-[1.2rem] w-[1.2rem] -translate-y-1/2 rounded-full border-4 border-solid",
@@ -317,6 +322,7 @@ const StationList = ({
               }}
             >
               {station.showName === false ? "" : station.shortName}
+              {renderAccessoryForStation?.(station)}
             </button>
             {station.showDots !== false && (
               <>
