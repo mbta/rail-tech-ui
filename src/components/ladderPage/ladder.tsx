@@ -118,7 +118,10 @@ export const Ladder = ({
   eastToWestStations: Station[];
   interLadderStationIds?: StationId[];
   getInitialPredictionsDirection: () => DirectionId;
-  renderAccessoryForStation?: (station: Station) => ReactNode;
+  renderAccessoryForStation?: (
+    station: Station,
+    directionId: DirectionId,
+  ) => ReactNode;
   renderAccessoryForTrainLoc?: PillAccessoryRenderer;
   trainHeightOptions?: Partial<TrainHeightOptions>;
 }): ReactElement => {
@@ -220,7 +223,10 @@ const StationList = ({
   stationSelection: StationSelection | null;
   setStationSelection: Dispatch<StationSelection | null>;
   getInitialPredictionsDirection: () => DirectionId;
-  renderAccessoryForStation?: (station: Station) => ReactNode;
+  renderAccessoryForStation?: (
+    station: Station,
+    directionId: DirectionId,
+  ) => ReactNode;
 }): ReactElement => {
   const stopClass = className([
     "absolute top-0 inline-block h-[1.2rem] w-[1.2rem] -translate-y-1/2 rounded-full border-4 border-solid",
@@ -322,7 +328,6 @@ const StationList = ({
               }}
             >
               {station.showName === false ? "" : station.shortName}
-              {renderAccessoryForStation?.(station)}
             </button>
             {station.showDots !== false && (
               <>
@@ -375,6 +380,22 @@ const StationList = ({
                     }
                   }}
                 />
+                {renderAccessoryForStation && (
+                  <>
+                    <div className="z-component pointer-events-none absolute top-0 left-[-12.6px] flex h-[1.2rem] w-[1.2rem] -translate-y-1/2 items-center justify-center text-xs leading-none dark:text-glides-gray-200 light:text-slate-800">
+                      {renderAccessoryForStation(
+                        station,
+                        DirectionId.Westbound,
+                      )}
+                    </div>
+                    <div className="z-component pointer-events-none absolute top-0 right-[-12.6px] flex h-[1.2rem] w-[1.2rem] -translate-y-1/2 items-center justify-center text-xs leading-none dark:text-glides-gray-200 light:text-slate-800">
+                      {renderAccessoryForStation(
+                        station,
+                        DirectionId.Eastbound,
+                      )}
+                    </div>
+                  </>
+                )}
               </>
             )}
           </li>
