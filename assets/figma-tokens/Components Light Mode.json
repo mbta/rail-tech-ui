@@ -99,6 +99,20 @@
         "$value": "{tailwind-colors.slate.300}",
         "$type": "color"
       },
+      "nonrev": {
+        "border": {
+          "$value": "{custom-colors.glides-gray.500}",
+          "$type": "color"
+        },
+        "background": {
+          "$value": "{tailwind-colors.slate.100}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{tailwind-colors.slate.800}",
+          "$type": "color"
+        }
+      },
       "text": {
         "b": {
           "$value": "{tailwind-colors.slate.800}",
@@ -136,20 +150,6 @@
           "$value": "{tailwind-colors.slate.800}",
           "$type": "color"
         }
-      },
-      "nonrev": {
-        "border": {
-          "$value": "{custom-colors.glides-gray.500}",
-          "$type": "color"
-        },
-        "background": {
-          "$value": "{tailwind-colors.slate.100}",
-          "$type": "color"
-        },
-        "text": {
-          "$value": "{tailwind-colors.slate.800}",
-          "$type": "color"
-        }
       }
     },
     "route ladder": {
@@ -174,10 +174,6 @@
         "$type": "color"
       }
     },
-    "station marker": {
-      "$value": "{tailwind-colors.slate.300}",
-      "$type": "color"
-    },
     "text": {
       "primary": {
         "$value": "{tailwind-colors.slate.800}",
@@ -195,6 +191,10 @@
         "$value": "{custom-colors.glides-blue.700}",
         "$type": "color"
       }
+    },
+    "station marker": {
+      "$value": "{tailwind-colors.slate.300}",
+      "$type": "color"
     },
     "search result": {
       "highlight": {
@@ -252,6 +252,14 @@
     },
     "header": {
       "$value": "{tailwind-colors.gray.200}",
+      "$type": "color"
+    },
+    "banner": {
+      "$value": "{custom-colors.glides-gray.300}",
+      "$type": "color"
+    },
+    "car-num-bg": {
+      "$value": "{custom-colors.glides-gray.250}",
       "$type": "color"
     }
   },

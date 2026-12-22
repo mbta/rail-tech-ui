@@ -99,6 +99,20 @@
         "$value": "#ffffff00",
         "$type": "color"
       },
+      "nonrev": {
+        "border": {
+          "$value": "{custom-colors.glides-gray.400}",
+          "$type": "color"
+        },
+        "background": {
+          "$value": "{custom-colors.glides-blue.700}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{custom-colors.glides-gray.400}",
+          "$type": "color"
+        }
+      },
       "text": {
         "b": {
           "$value": "{Light-Rail.B.b-branch}",
@@ -136,20 +150,6 @@
           "$value": "{Light-Rail.Mattapan.mattapan-branch}",
           "$type": "color"
         }
-      },
-      "nonrev": {
-        "border": {
-          "$value": "{custom-colors.glides-gray.400}",
-          "$type": "color"
-        },
-        "background": {
-          "$value": "{custom-colors.glides-blue.700}",
-          "$type": "color"
-        },
-        "text": {
-          "$value": "{custom-colors.glides-gray.400}",
-          "$type": "color"
-        }
       }
     },
     "route ladder": {
@@ -174,10 +174,6 @@
         "$type": "color"
       }
     },
-    "station marker": {
-      "$value": "{custom-colors.glides-blue.900}",
-      "$type": "color"
-    },
     "text": {
       "primary": {
         "$value": "{custom-colors.glides-gray.200}",
@@ -195,6 +191,10 @@
         "$value": "{custom-colors.glides-blue.700}",
         "$type": "color"
       }
+    },
+    "station marker": {
+      "$value": "{custom-colors.glides-blue.900}",
+      "$type": "color"
     },
     "search result": {
       "highlight": {
@@ -252,6 +252,14 @@
     },
     "header": {
       "$value": "{tailwind-colors.slate.600}",
+      "$type": "color"
+    },
+    "banner": {
+      "$value": "{custom-colors.glides-gray.300}",
+      "$type": "color"
+    },
+    "car-num-bg": {
+      "$value": "{custom-colors.glides-graygrayblue.900}",
       "$type": "color"
     }
   },

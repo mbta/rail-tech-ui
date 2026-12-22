@@ -150,6 +150,8 @@ export default {
   "arrivalsDark": "rgb(var(--arrivals-dark) / <alpha-value>)",
   "departuresDark": "rgb(var(--departures-dark) / <alpha-value>)",
   "iconDark": "rgb(var(--icon-dark) / <alpha-value>)",
+  "adjustmentDark": "var(--adjustment-dark)",
+  "textNoteDark": "var(--text-note-dark)",
   "textPrimaryLight": "var(--text-primary-light)",
   "textSecondaryLight": "var(--text-secondary-light)",
   "textTertiaryLight": "rgb(var(--text-tertiary-light) / <alpha-value>)",
@@ -159,6 +161,8 @@ export default {
   "arrivalsLight": "rgb(var(--arrivals-light) / <alpha-value>)",
   "departuresLight": "rgb(var(--departures-light) / <alpha-value>)",
   "iconLight": "rgb(var(--icon-light) / <alpha-value>)",
+  "adjustmentLight": "var(--adjustment-light)",
+  "textNoteLight": "var(--text-note-light)",
   "menu": {
     "background-light": "rgb(var(--menu-background-light) / <alpha-value>)",
     "button": {
@@ -204,6 +208,14 @@ export default {
     "pill": {
       "background-light": "rgb(var(--ladder-pill-background-light) / <alpha-value>)",
       "border-light": "var(--ladder-pill-border-light)",
+      "nonrev": {
+        "border-light": "rgb(var(--ladder-pill-nonrev-border-light) / <alpha-value>)",
+        "background-light": "var(--ladder-pill-nonrev-background-light)",
+        "text-light": "var(--ladder-pill-nonrev-text-light)",
+        "border-dark": "rgb(var(--ladder-pill-nonrev-border-dark) / <alpha-value>)",
+        "background-dark": "rgb(var(--ladder-pill-nonrev-background-dark) / <alpha-value>)",
+        "text-dark": "rgb(var(--ladder-pill-nonrev-text-dark) / <alpha-value>)"
+      },
       "text": {
         "b-light": "var(--ladder-pill-text-b-light)",
         "c-light": "var(--ladder-pill-text-c-light)",
@@ -224,14 +236,6 @@ export default {
         "orangeline-dark": "rgb(var(--ladder-pill-text-orangeline-dark) / <alpha-value>)",
         "mattapan-dark": "rgb(var(--ladder-pill-text-mattapan-dark) / <alpha-value>)"
       },
-      "nonrev": {
-        "border-light": "rgb(var(--ladder-pill-nonrev-border-light) / <alpha-value>)",
-        "background-light": "var(--ladder-pill-nonrev-background-light)",
-        "text-light": "var(--ladder-pill-nonrev-text-light)",
-        "border-dark": "rgb(var(--ladder-pill-nonrev-border-dark) / <alpha-value>)",
-        "background-dark": "rgb(var(--ladder-pill-nonrev-background-dark) / <alpha-value>)",
-        "text-dark": "rgb(var(--ladder-pill-nonrev-text-dark) / <alpha-value>)"
-      },
       "background-dark": "rgb(var(--ladder-pill-background-dark) / <alpha-value>)",
       "border-dark": "var(--ladder-pill-border-dark)"
     },
@@ -246,7 +250,6 @@ export default {
       "alewife-dot-dark": "rgb(var(--ladder-branch-picker-alewife-dot-dark) / <alpha-value>)",
       "active-dot-dark": "rgb(var(--ladder-branch-picker-active-dot-dark) / <alpha-value>)"
     },
-    "station-marker-light": "var(--ladder-station-marker-light)",
     "text": {
       "primary-light": "var(--ladder-text-primary-light)",
       "secondary-light": "var(--ladder-text-secondary-light)",
@@ -257,6 +260,7 @@ export default {
       "unselected-branch-dark": "rgb(var(--ladder-text-unselected-branch-dark) / <alpha-value>)",
       "selected-branch-dark": "rgb(var(--ladder-text-selected-branch-dark) / <alpha-value>)"
     },
+    "station-marker-light": "var(--ladder-station-marker-light)",
     "search-result": {
       "highlight-light": "var(--ladder-search-result-highlight-light)",
       "text-light": "rgb(var(--ladder-search-result-text-light) / <alpha-value>)",
@@ -291,9 +295,13 @@ export default {
     "background-light": "rgb(var(--card-background-light) / <alpha-value>)",
     "border-light": "var(--card-border-light)",
     "header-light": "var(--card-header-light)",
+    "banner-light": "rgb(var(--card-banner-light) / <alpha-value>)",
+    "car-num-bg-light": "rgb(var(--card-car-num-bg-light) / <alpha-value>)",
     "background-dark": "var(--card-background-dark)",
     "border-dark": "var(--card-border-dark)",
-    "header-dark": "var(--card-header-dark)"
+    "header-dark": "var(--card-header-dark)",
+    "banner-dark": "rgb(var(--card-banner-dark) / <alpha-value>)",
+    "car-num-bg-dark": "rgb(var(--card-car-num-bg-dark) / <alpha-value>)"
   },
   "inputField": {
     "background-light": "rgb(var(--input-field-background-light) / <alpha-value>)",
