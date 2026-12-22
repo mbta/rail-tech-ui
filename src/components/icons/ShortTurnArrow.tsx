@@ -5,8 +5,10 @@ interface SVGRProps {
 
 const SvgComponent = ({
   title,
+  direction,
   ...props
-}: SVGProps<SVGSVGElement> & SVGRProps) => {
+}: SVGProps<SVGSVGElement> &
+  SVGRProps & { direction: "Eastbound" | "Westbound" }) => {
   const id = useId();
   return (
     <svg
@@ -16,6 +18,7 @@ const SvgComponent = ({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
+      className={direction === "Westbound" ? "rotate-180" : ""}
     >
       {title ? <title id={id}>{title}</title> : null}
       <path
