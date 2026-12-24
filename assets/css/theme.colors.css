@@ -85,6 +85,8 @@
   --color-arrivals-dark: rgb(var(--arrivals-dark));
   --color-departures-dark: rgb(var(--departures-dark));
   --color-icon-dark: rgb(var(--icon-dark));
+  --color-adjustment-dark: var(--adjustment-dark);
+  --color-text-note-dark: var(--text-note-dark);
   --color-text-primary-light: var(--text-primary-light);
   --color-text-secondary-light: var(--text-secondary-light);
   --color-text-tertiary-light: rgb(var(--text-tertiary-light));
@@ -94,6 +96,8 @@
   --color-arrivals-light: rgb(var(--arrivals-light));
   --color-departures-light: rgb(var(--departures-light));
   --color-icon-light: rgb(var(--icon-light));
+  --color-adjustment-light: var(--adjustment-light);
+  --color-text-note-light: var(--text-note-light);
   --color-menu-background-light: rgb(var(--menu-background-light));
   --color-menu-button-default-light: rgb(var(--menu-button-default-light));
   --color-menu-button-active-light: rgb(var(--menu-button-active-light));
@@ -143,6 +147,22 @@
     var(--ladder-pill-background-light)
   );
   --color-ladder-pill-border-light: var(--ladder-pill-border-light);
+  --color-ladder-pill-nonrev-border-light: rgb(
+    var(--ladder-pill-nonrev-border-light)
+  );
+  --color-ladder-pill-nonrev-background-light: var(
+    --ladder-pill-nonrev-background-light
+  );
+  --color-ladder-pill-nonrev-text-light: var(--ladder-pill-nonrev-text-light);
+  --color-ladder-pill-nonrev-border-dark: rgb(
+    var(--ladder-pill-nonrev-border-dark)
+  );
+  --color-ladder-pill-nonrev-background-dark: rgb(
+    var(--ladder-pill-nonrev-background-dark)
+  );
+  --color-ladder-pill-nonrev-text-dark: rgb(
+    var(--ladder-pill-nonrev-text-dark)
+  );
   --color-ladder-pill-text-b-light: var(--ladder-pill-text-b-light);
   --color-ladder-pill-text-c-light: var(--ladder-pill-text-c-light);
   --color-ladder-pill-text-d-light: var(--ladder-pill-text-d-light);
@@ -179,22 +199,6 @@
   --color-ladder-pill-text-mattapan-dark: rgb(
     var(--ladder-pill-text-mattapan-dark)
   );
-  --color-ladder-pill-nonrev-border-light: rgb(
-    var(--ladder-pill-nonrev-border-light)
-  );
-  --color-ladder-pill-nonrev-background-light: var(
-    --ladder-pill-nonrev-background-light
-  );
-  --color-ladder-pill-nonrev-text-light: var(--ladder-pill-nonrev-text-light);
-  --color-ladder-pill-nonrev-border-dark: rgb(
-    var(--ladder-pill-nonrev-border-dark)
-  );
-  --color-ladder-pill-nonrev-background-dark: rgb(
-    var(--ladder-pill-nonrev-background-dark)
-  );
-  --color-ladder-pill-nonrev-text-dark: rgb(
-    var(--ladder-pill-nonrev-text-dark)
-  );
   --color-ladder-pill-background-dark: rgb(var(--ladder-pill-background-dark));
   --color-ladder-pill-border-dark: var(--ladder-pill-border-dark);
   --color-ladder-route-ladder-light: var(--ladder-route-ladder-light);
@@ -222,7 +226,6 @@
   --color-ladder-branch-picker-active-dot-dark: rgb(
     var(--ladder-branch-picker-active-dot-dark)
   );
-  --color-ladder-station-marker-light: var(--ladder-station-marker-light);
   --color-ladder-text-primary-light: var(--ladder-text-primary-light);
   --color-ladder-text-secondary-light: var(--ladder-text-secondary-light);
   --color-ladder-text-unselected-branch-light: rgb(
@@ -239,6 +242,7 @@
   --color-ladder-text-selected-branch-dark: rgb(
     var(--ladder-text-selected-branch-dark)
   );
+  --color-ladder-station-marker-light: var(--ladder-station-marker-light);
   --color-ladder-search-result-highlight-light: var(
     --ladder-search-result-highlight-light
   );
@@ -281,9 +285,13 @@
   --color-card-background-light: rgb(var(--card-background-light));
   --color-card-border-light: var(--card-border-light);
   --color-card-header-light: var(--card-header-light);
+  --color-card-banner-light: rgb(var(--card-banner-light));
+  --color-card-car-num-bg-light: rgb(var(--card-car-num-bg-light));
   --color-card-background-dark: var(--card-background-dark);
   --color-card-border-dark: var(--card-border-dark);
   --color-card-header-dark: var(--card-header-dark);
+  --color-card-banner-dark: rgb(var(--card-banner-dark));
+  --color-card-car-num-bg-dark: rgb(var(--card-car-num-bg-dark));
   --color-inputField-background-light: rgb(var(--input-field-background-light));
   --color-inputField-border-light: var(--input-field-border-light);
   --color-inputField-search-background-light: var(

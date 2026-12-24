@@ -62,5 +62,13 @@
   "icon": {
     "$value": "{custom-colors.glides-gray.200}",
     "$type": "color"
+  },
+  "adjustment": {
+    "$value": "{tailwind-colors.slate.300}",
+    "$type": "color"
+  },
+  "text-note": {
+    "$value": "{tailwind-colors.slate.900}",
+    "$type": "color"
   }
 }
