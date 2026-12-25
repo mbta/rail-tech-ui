@@ -96,6 +96,7 @@ export const Ladder = ({
   getInitialPredictionsDirection,
   renderAccessoryForTrainLoc,
   trainHeightOptions = {},
+  filteredTrains = [],
 }: {
   zoom: number;
   letterFn: (routeId: RouteId, routePatternId?: RoutePatternId) => string;
@@ -107,6 +108,7 @@ export const Ladder = ({
   stationSelection: StationSelection | null;
   scrollToConsist: Consist | null;
   highlight: Consist | null;
+  filteredTrains?: Consist[];
 
   // Called 5s after a search result has been scrolled into view so a consumer
   //  can choose to clear e.g. a URL state
@@ -181,6 +183,7 @@ export const Ladder = ({
           renderAccessoryForTrainLoc={renderAccessoryForTrainLoc}
           interLadderStationIds={interLadderStationIds ?? []}
           trainHeightOptions={trainHeightOptions}
+          filteredTrains={filteredTrains}
         />
         <TrainList
           trainsClickable={trainsClickable}
@@ -198,6 +201,7 @@ export const Ladder = ({
           renderAccessoryForTrainLoc={renderAccessoryForTrainLoc}
           interLadderStationIds={interLadderStationIds ?? []}
           trainHeightOptions={trainHeightOptions}
+          filteredTrains={filteredTrains}
         />
       </div>
     </FocusContext>
@@ -394,6 +398,7 @@ const TrainList = ({
   onVehicleSelection,
   renderAccessoryForTrainLoc,
   trainHeightOptions,
+  filteredTrains,
 }: {
   zoom: number;
   directionId: DirectionId;
@@ -410,6 +415,7 @@ const TrainList = ({
   onVehicleSelection: (selection: VehicleSelection) => void;
   renderAccessoryForTrainLoc?: PillAccessoryRenderer;
   trainHeightOptions: Partial<TrainHeightOptions>;
+  filteredTrains: Consist[];
 }): ReactElement => {
   const trainsWithHeights: TrainWithHeights[] = trainHeights(
     trainLocs,
@@ -443,6 +449,7 @@ const TrainList = ({
             letterFn={letterFn}
             routeColorFn={routeColorFn}
             renderAccessoryForTrainLoc={renderAccessoryForTrainLoc}
+            filteredTrains={filteredTrains}
           />
         </li>
       ))}
@@ -459,6 +466,7 @@ const Train = ({
   clickable,
   onVehicleSelection,
   renderAccessoryForTrainLoc,
+  filteredTrains,
 }: {
   trainWithHeights: TrainWithHeights;
   labelMode: LabelMode;
@@ -468,6 +476,7 @@ const Train = ({
   clickable: boolean;
   onVehicleSelection: (selection: VehicleSelection) => void;
   renderAccessoryForTrainLoc?: PillAccessoryRenderer;
+  filteredTrains: Consist[];
 }): ReactElement => {
   const { highlight, scrollToConsist, onSearchResultTimeout } =
     use(FocusContext);
@@ -489,6 +498,12 @@ const Train = ({
     }
   }, [shouldScrollTo, labelButtonRef, onSearchResultTimeout]);
 
+  const filtered = useMemo(() => {
+    return filteredTrains.some((consist) =>
+      consistEq(consist, trainWithHeights.consist, "exact"),
+    );
+  }, [filteredTrains, trainWithHeights.consist]);
+
   const letter = useMemo(() => {
     return letterFn(trainWithHeights.routeId, trainWithHeights.routePatternId);
   }, [letterFn, trainWithHeights.routeId, trainWithHeights.routePatternId]);
@@ -509,6 +524,7 @@ const Train = ({
         buttonRef={labelButtonRef}
         trainWithHeights={trainWithHeights}
         highlight={shouldHighlight || shouldScrollTo}
+        filtered={filtered}
         onVehicleSelection={onVehicleSelection}
         labelRemap={labelRemap}
         renderAccessoryForTrainLoc={renderAccessoryForTrainLoc}
@@ -552,6 +568,7 @@ const LabelButton = ({
   clickable,
   buttonRef,
   highlight,
+  filtered,
   onVehicleSelection,
   labelRemap,
   renderAccessoryForTrainLoc,
@@ -563,6 +580,7 @@ const LabelButton = ({
   clickable: boolean;
   buttonRef: React.RefObject<HTMLButtonElement | null>;
   highlight: boolean;
+  filtered: boolean;
   onVehicleSelection: (selection: VehicleSelection) => void;
   labelRemap?: (car: CarId) => string;
   renderAccessoryForTrainLoc?: PillAccessoryRenderer;
@@ -612,6 +630,7 @@ const LabelButton = ({
         revenue={isTripRevenue(trainWithHeights.trip)}
         routeOnRight={trainWithHeights.directionId === DirectionId.Westbound}
         highlight={highlight}
+        filtered={filtered}
         labelMode={mode}
         labelRemap={labelRemap}
         renderAccessory={renderAccessory}

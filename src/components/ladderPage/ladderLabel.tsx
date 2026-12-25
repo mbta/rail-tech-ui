@@ -14,6 +14,7 @@ export const LadderLabel = ({
   primaryColor = "route",
   routeOnRight,
   highlight = false,
+  filtered = false,
   renderAccessory,
 }: {
   consist: Consist;
@@ -25,12 +26,14 @@ export const LadderLabel = ({
   primaryColor?: "route" | "bg";
   routeOnRight?: boolean;
   highlight?: boolean;
+  filtered?: boolean;
   renderAccessory?: () => ReactNode;
 }): ReactElement => {
   return (
     <div
       className={className([
         "flex items-center",
+        filtered ? "relative" : null,
         "h-[2.625rem] p-1.5",
         "rounded-4xl light:border light:border-slate-300 light:shadow-sm",
         revenue
@@ -48,6 +51,13 @@ export const LadderLabel = ({
             : null,
       ])}
     >
+      {filtered && (
+        <span
+          data-testid="ladder-filter-match"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-px rounded-[inherit] border-2 border-dashed border-amber-800 dark:border-amber-300"
+        />
+      )}
       {routeOnRight ? (
         <>
           {renderAccessory !== undefined && renderAccessory()}

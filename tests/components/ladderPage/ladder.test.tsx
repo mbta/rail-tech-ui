@@ -289,6 +289,60 @@ describe("Ladder", () => {
     expect(view.getByRole("button", { name: /3701/ })).toHaveClass("z-object");
   });
 
+  test("moves the filter marker between directions independently of selection", () => {
+    const westbound = trainLocFactory.build({
+      consist: ["3701", "3702"],
+      directionId: DirectionId.Westbound,
+      stationId: "place-boyls",
+    });
+    const eastbound = trainLocFactory.build({
+      consist: ["3703", "3704"],
+      directionId: DirectionId.Eastbound,
+      stationId: "place-haecl",
+    });
+    const ladder = (filteredTrains: TrainLoc["consist"][] = []) => (
+      <Ladder
+        trainsClickable
+        zoom={40}
+        labelMode="lead"
+        trainLocs={[westbound, eastbound]}
+        filteredTrains={filteredTrains}
+        stationSelection={null}
+        scrollToConsist={null}
+        highlight={westbound.consist}
+        onVehicleSelection={jest.fn()}
+        setStationSelection={jest.fn()}
+        eastToWestStations={DEMO_E_STATIONS}
+        getInitialPredictionsDirection={getInitialPredictionsDirection}
+        letterFn={() => "E"}
+        routeColorFn={() => "branch-color-light-rail-e-branch"}
+        renderAccessoryForTrainLoc={() => <span>TPS</span>}
+      />
+    );
+    const view = render(ladder([westbound.consist]));
+    const westboundButton = view.getByRole("button", { name: /3701/ });
+    const eastboundButton = view.getByRole("button", { name: /3703/ });
+    const marker = within(westboundButton).getByTestId("ladder-filter-match");
+    expect(marker).toHaveAttribute("aria-hidden", "true");
+    expect(marker.parentElement).toHaveClass("ring-8");
+    expect(marker.parentElement).toContainElement(
+      within(westboundButton).getByText("TPS"),
+    );
+    expect(
+      within(eastboundButton).queryByTestId("ladder-filter-match"),
+    ).not.toBeInTheDocument();
+
+    view.rerender(ladder([eastbound.consist]));
+    expect(marker).not.toBeInTheDocument();
+    expect(westboundButton).toHaveClass("z-object");
+    expect(
+      within(eastboundButton).getByTestId("ladder-filter-match"),
+    ).toBeInTheDocument();
+
+    view.rerender(ladder());
+    expect(view.queryByTestId("ladder-filter-match")).not.toBeInTheDocument();
+  });
+
   test("renders customizable accessories on applicable trains", () => {
     const trainLocs: TrainLoc[] = [
       trainLocFactory.build({
