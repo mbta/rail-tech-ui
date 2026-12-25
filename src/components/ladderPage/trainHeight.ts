@@ -1,7 +1,12 @@
 import { Consist } from "src/data";
 import { proportionBetweenLatLngs } from "src/models/latLng";
 import { DirectionId, RouteId, RoutePatternId } from "src/models/route";
-import { StationId, StationMap, stationLatLng } from "src/models/stop";
+import {
+  StationId,
+  StationMap,
+  stationLatLng,
+  stationShortName,
+} from "src/models/stop";
 import { StopStatus, TrainLoc } from "src/models/trainLocation";
 import { TripEnd } from "src/models/trainsheet";
 import { filterMap, reverse } from "src/util/array";
@@ -33,6 +38,8 @@ interface TrainWithStopsTraveled {
   directionId: DirectionId;
   trip: TripEnd | null;
   timestamp: DateTime | null;
+
+  destinationText: string | null;
 
   stopsTraveled: number;
 }
@@ -116,6 +123,18 @@ const trainWithStopsTraveled = (
   if (stopsTraveled === null) {
     return null;
   } else {
+    let destinationText = null;
+    if (
+      trainLoc.trip &&
+      trainLoc.trip.manual?.endStation &&
+      trainLoc.trip.manual.endStation !== trainLoc.trip.scheduled?.endStation
+    ) {
+      destinationText = stationShortName(
+        stationMap,
+        trainLoc.trip.manual.endStation,
+      );
+    }
+
     return {
       trainLoc,
       routeId: trainLoc.routeId,
@@ -125,6 +144,7 @@ const trainWithStopsTraveled = (
       trip: trainLoc.trip,
       timestamp: trainLoc.timestamp,
       stopsTraveled: stopsTraveled,
+      destinationText,
     };
   }
 };
