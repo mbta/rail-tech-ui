@@ -489,9 +489,17 @@ const Train = ({
     }
   }, [shouldScrollTo, labelButtonRef, onSearchResultTimeout]);
 
+  // TODO: refactor "letter" away... instead use "pillSymbol" and "pillSymbolFn" ?
   const letter = useMemo(() => {
-    return letterFn(trainWithHeights.routeId, trainWithHeights.routePatternId);
-  }, [letterFn, trainWithHeights.routeId, trainWithHeights.routePatternId]);
+    return trainWithHeights.trip?.adjustment === "short_turn"
+      ? "short_turn"
+      : letterFn(trainWithHeights.routeId, trainWithHeights.routePatternId);
+  }, [
+    letterFn,
+    trainWithHeights.routeId,
+    trainWithHeights.routePatternId,
+    trainWithHeights.trip?.adjustment,
+  ]);
   const color = useMemo(() => {
     return routeColorFn(
       trainWithHeights.routeId,

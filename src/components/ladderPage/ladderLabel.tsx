@@ -3,6 +3,7 @@ import { CarId, Consist } from "src/data";
 import { className } from "src/util/dom";
 import { LabelMode } from "./types";
 import { BanSvg } from "../icons/Ban";
+import { ShortTurnArrow } from "../icons/ShortTurnArrow";
 
 export const LadderLabel = ({
   consist,
@@ -27,6 +28,8 @@ export const LadderLabel = ({
   highlight?: boolean;
   renderAccessory?: () => ReactNode;
 }): ReactElement => {
+  const direction = routeOnRight ? "Westbound" : "Eastbound";
+
   return (
     <div
       className={className([
@@ -60,7 +63,8 @@ export const LadderLabel = ({
           />
           <RouteIcon
             letter={letter}
-            iconStyle={revenue ? "letter" : "nonrev"}
+            revenue={revenue}
+            direction={direction}
             primaryColor={primaryColor}
             highlight={highlight}
           />
@@ -69,7 +73,8 @@ export const LadderLabel = ({
         <>
           <RouteIcon
             letter={letter}
-            iconStyle={revenue ? "letter" : "nonrev"}
+            revenue={revenue}
+            direction={direction}
             primaryColor={primaryColor}
             highlight={highlight}
           />
@@ -89,32 +94,53 @@ export const LadderLabel = ({
 
 const RouteIcon = ({
   letter,
+  revenue,
+  direction,
   primaryColor,
-  iconStyle,
   highlight,
 }: {
   letter: string;
+  revenue: boolean;
+  direction: "Westbound" | "Eastbound";
   primaryColor: "route" | "bg";
-  iconStyle: "letter" | "nonrev";
   highlight: boolean;
 }): ReactElement => {
-  if (iconStyle === "letter") {
-    return (
-      <p
-        className={className([
-          "flex items-center justify-center rounded-full text-center font-semibold",
-          primaryColor === "bg"
-            ? "bg-glides-branch dark:text-glides-blue-900 light:text-slate-800"
-            : "text-glides-branch dark:bg-glides-blue-700 light:bg-slate-800",
-          "h-[1.875rem] w-[1.875rem]",
-          highlight
-            ? "dark:animate-train-label-search-result-branch light:animate-train-label-search-result-light-branch"
-            : null,
-        ])}
-      >
-        {letter}
-      </p>
-    );
+  if (revenue) {
+    if (letter === "short_turn") {
+      return (
+        <div
+          className={className([
+            "flex items-center justify-center rounded-full",
+            primaryColor === "bg"
+              ? "bg-glides-branch dark:text-glides-blue-900 light:text-slate-800"
+              : "text-glides-branch dark:bg-glides-blue-700 light:bg-slate-800",
+            "h-[1.875rem] w-[1.875rem]",
+            highlight
+              ? "dark:animate-train-label-search-result-branch light:animate-train-label-search-result-light-branch"
+              : null,
+          ])}
+        >
+          <ShortTurnArrow title={"Short Turn Arrow"} direction={direction} />
+        </div>
+      );
+    } else {
+      return (
+        <p
+          className={className([
+            "flex items-center justify-center rounded-full text-center font-semibold",
+            primaryColor === "bg"
+              ? "bg-glides-branch dark:text-glides-blue-900 light:text-slate-800"
+              : "text-glides-branch dark:bg-glides-blue-700 light:bg-slate-800",
+            "h-[1.875rem] w-[1.875rem]",
+            highlight
+              ? "dark:animate-train-label-search-result-branch light:animate-train-label-search-result-light-branch"
+              : null,
+          ])}
+        >
+          {letter}
+        </p>
+      );
+    }
   } else {
     return (
       <BanSvg
