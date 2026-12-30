@@ -106,41 +106,26 @@ const RouteIcon = ({
   highlight: boolean;
 }): ReactElement => {
   if (revenue) {
-    if (letter === "short_turn") {
-      return (
-        <div
-          className={className([
-            "flex items-center justify-center rounded-full",
-            primaryColor === "bg"
-              ? "bg-glides-branch dark:text-glides-blue-900 light:text-slate-800"
-              : "text-glides-branch dark:bg-glides-blue-700 light:bg-slate-800",
-            "h-[1.875rem] w-[1.875rem]",
-            highlight
-              ? "dark:animate-train-label-search-result-branch light:animate-train-label-search-result-light-branch"
-              : null,
-          ])}
-        >
+    return (
+      <div
+        className={className([
+          "flex items-center justify-center rounded-full",
+          primaryColor === "bg"
+            ? "bg-glides-branch dark:text-glides-blue-900 light:text-slate-800"
+            : "text-glides-branch dark:bg-glides-blue-700 light:bg-slate-800",
+          "h-[1.875rem] w-[1.875rem]",
+          highlight
+            ? "dark:animate-train-label-search-result-branch light:animate-train-label-search-result-light-branch"
+            : null,
+        ])}
+      >
+        {letter === "short_turn" ? (
           <ShortTurnArrow title={"Short Turn Arrow"} direction={direction} />
-        </div>
-      );
-    } else {
-      return (
-        <p
-          className={className([
-            "flex items-center justify-center rounded-full text-center font-semibold",
-            primaryColor === "bg"
-              ? "bg-glides-branch dark:text-glides-blue-900 light:text-slate-800"
-              : "text-glides-branch dark:bg-glides-blue-700 light:bg-slate-800",
-            "h-[1.875rem] w-[1.875rem]",
-            highlight
-              ? "dark:animate-train-label-search-result-branch light:animate-train-label-search-result-light-branch"
-              : null,
-          ])}
-        >
-          {letter}
-        </p>
-      );
-    }
+        ) : (
+          <p className="text-center font-semibold">{letter}</p>
+        )}
+      </div>
+    );
   } else {
     return (
       <BanSvg
