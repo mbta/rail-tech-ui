@@ -608,6 +608,7 @@ const LabelButton = ({
         consist={trainWithHeights.consist}
         letter={letter}
         color={color}
+        isShortTurn={trainWithHeights.trip?.adjustment === "short_turn"}
         primaryColor={highlight ? "route" : "bg"}
         revenue={isTripRevenue(trainWithHeights.trip)}
         routeOnRight={trainWithHeights.directionId === DirectionId.Westbound}

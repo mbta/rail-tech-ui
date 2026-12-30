@@ -8,6 +8,7 @@ export const LadderLabel = ({
   consist,
   letter,
   color,
+  isShortTurn = false,
   labelMode,
   labelRemap,
   revenue,
@@ -19,6 +20,7 @@ export const LadderLabel = ({
   consist: Consist;
   letter: string;
   color: string;
+  isShortTurn?: boolean;
   labelMode: LabelMode;
   labelRemap?: (car: CarId) => string;
   revenue: boolean;
@@ -60,7 +62,10 @@ export const LadderLabel = ({
           />
           <RouteIcon
             letter={letter}
-            iconStyle={revenue ? "letter" : "nonrev"}
+            revenue={revenue}
+              // iconStyle={
+              //   isShortTurn ? "shortTurn" : revenue ? "letter" : "nonrev"
+              // }
             primaryColor={primaryColor}
             highlight={highlight}
           />
@@ -69,7 +74,9 @@ export const LadderLabel = ({
         <>
           <RouteIcon
             letter={letter}
-            iconStyle={revenue ? "letter" : "nonrev"}
+            iconStyle={
+              isShortTurn ? "shortTurn" : revenue ? "letter" : "nonrev"
+            }
             primaryColor={primaryColor}
             highlight={highlight}
           />
@@ -90,15 +97,24 @@ export const LadderLabel = ({
 const RouteIcon = ({
   letter,
   primaryColor,
-  iconStyle,
+  revenue,
+  // iconStyle,
   highlight,
 }: {
   letter: string;
   primaryColor: "route" | "bg";
-  iconStyle: "letter" | "nonrev";
+  revenue: boolean;
+  // iconStyle: "letter" | "nonrev" | "shortTurn";
   highlight: boolean;
 }): ReactElement => {
-  if (iconStyle === "letter") {
+  if (!revenue) {
+    return (
+      <BanSvg
+        title={"Non-revenue"}
+        className="m-0.5 size-7 fill-glides-gray-300"
+      />
+    );
+  } else {
     return (
       <p
         className={className([
@@ -114,13 +130,6 @@ const RouteIcon = ({
       >
         {letter}
       </p>
-    );
-  } else {
-    return (
-      <BanSvg
-        title={"Non-revenue"}
-        className="m-0.5 size-7 fill-glides-gray-300"
-      />
     );
   }
 };
