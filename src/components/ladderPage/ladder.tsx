@@ -489,17 +489,9 @@ const Train = ({
     }
   }, [shouldScrollTo, labelButtonRef, onSearchResultTimeout]);
 
-  // TODO: refactor "letter" away... instead use "pillSymbol" and "pillSymbolFn" ?
   const letter = useMemo(() => {
-    return trainWithHeights.trip?.adjustment === "short_turn"
-      ? "short_turn"
-      : letterFn(trainWithHeights.routeId, trainWithHeights.routePatternId);
-  }, [
-    letterFn,
-    trainWithHeights.routeId,
-    trainWithHeights.routePatternId,
-    trainWithHeights.trip?.adjustment,
-  ]);
+    return letterFn(trainWithHeights.routeId, trainWithHeights.routePatternId);
+  }, [letterFn, trainWithHeights.routeId, trainWithHeights.routePatternId]);
   const color = useMemo(() => {
     return routeColorFn(
       trainWithHeights.routeId,
@@ -623,6 +615,7 @@ const LabelButton = ({
         labelMode={mode}
         labelRemap={labelRemap}
         renderAccessory={renderAccessory}
+        isShortTurn={trainWithHeights.trip?.adjustment === "short_turn"}
       />
     </button>
   );

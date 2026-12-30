@@ -16,6 +16,7 @@ export const LadderLabel = ({
   routeOnRight,
   highlight = false,
   renderAccessory,
+  isShortTurn = false,
 }: {
   consist: Consist;
   letter: string;
@@ -27,6 +28,7 @@ export const LadderLabel = ({
   routeOnRight?: boolean;
   highlight?: boolean;
   renderAccessory?: () => ReactNode;
+  isShortTurn?: boolean;
 }): ReactElement => {
   const direction = routeOnRight ? "Westbound" : "Eastbound";
 
@@ -67,6 +69,7 @@ export const LadderLabel = ({
             direction={direction}
             primaryColor={primaryColor}
             highlight={highlight}
+            isShortTurn={isShortTurn}
           />
         </>
       ) : (
@@ -77,6 +80,7 @@ export const LadderLabel = ({
             direction={direction}
             primaryColor={primaryColor}
             highlight={highlight}
+            isShortTurn={isShortTurn}
           />
           <TrainConsist
             consist={consist}
@@ -98,12 +102,14 @@ const RouteIcon = ({
   direction,
   primaryColor,
   highlight,
+  isShortTurn,
 }: {
   letter: string;
   revenue: boolean;
   direction: "Westbound" | "Eastbound";
   primaryColor: "route" | "bg";
   highlight: boolean;
+  isShortTurn: boolean;
 }): ReactElement => {
   if (revenue) {
     return (
@@ -119,8 +125,8 @@ const RouteIcon = ({
             : null,
         ])}
       >
-        {letter === "short_turn" ? (
-          <ShortTurnArrow title={"Short Turn Arrow"} direction={direction} />
+        {isShortTurn ? (
+          <ShortTurnArrow title={"Short Turn"} direction={direction} />
         ) : (
           <p className="text-center font-semibold">{letter}</p>
         )}
