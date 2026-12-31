@@ -1,6 +1,7 @@
 export { Ladder } from "./components/ladderPage/ladder";
 export { Button } from "./components/button";
 export { Spinner } from "./components/icons/Spinner";
+export { ShortTurnArrow } from "./components/icons/ShortTurnArrow";
 export type {
   PillAccessoryRenderer,
   PillAccessoryProps,
